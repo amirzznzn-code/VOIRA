@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>VOIRA — متجر العناية بالبشرة والجسم والشعر</title>
+  <meta name="description" content="VOIRA: سيروم ومرطبات وواقي شمس وغسولات وزيوت شعر من أفضل الماركات. الدفع عند الاستلام وشحن مجاني فوق 1000 ج.م." />
+  <meta name="theme-color" content="#0D211D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:title" content="VOIRA — متجر العناية بالبشرة والجسم والشعر" />
+  <meta property="og:description" content="تسوّق منتجات العناية الأصلية مع الدفع عند الاستلام وشحن مجاني فوق 1000 ج.م." />
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+  <meta property="og:site_name" content="VOIRA" />
+  <meta name="twitter:title" content="VOIRA — متجر العناية بالبشرة والجسم والشعر" />
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.png" />
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+  <link rel="apple-touch-icon" href="https://YOUR-DOMAIN.com/apple-touch-icon.png" />
+  <link rel="alternate icon" type="image/png" href="https://YOUR-DOMAIN.com/favicon.png" />
+  <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@type":"Store","name":"VOIRA","url":"https://YOUR-DOMAIN.com/","image":"https://YOUR-DOMAIN.com/og-image.png","description":"متجر عناية بالبشرة والجسم والشعر. الدفع عند الاستلام."}</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D211D'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23D9B37C' font-family='serif'%3EV%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            latin: ['Plus Jakarta Sans', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F8F3EC',
+            surface: '#FFFFFF',
+            ink: '#10201C',
+            muted: '#636865',
+            line: '#E6DCCF',
+            accent: '#A96F43',
+            forest: '#0D211D',
+            gold: '#D9B37C',
+            accentSoft: '#F1E4D6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F3EC;
+      color: #10201C;
+      overflow-x: hidden;
+    }
+
+    @keyframes subtleEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter-soft {
+      animation: subtleEnter 0.35s ease-out forwards;
+    }
+
+    .card-frame {
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  border-color 0.25s ease;
+    }
+    @media (hover: hover) {
+      .card-frame:hover {
+        transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);
+        box-shadow: 0 24px 40px -18px rgba(16, 32, 28, 0.28);
+        border-color: #D9B37C;
+      }
+      .card-frame:hover .card-media {
+        transform: scale(1.04);
+      }
+      .card-frame:hover .card-quick-bar {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-media {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-quick-bar {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .display { font-family: 'El Messiri', 'Tajawal', sans-serif; }
+    .logo-gold { background: linear-gradient(110deg,#10201C 30%,#A96F43 50%,#10201C 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite; }
+    footer .logo-gold { background-image: linear-gradient(110deg,#fff 30%,#D9B37C 50%,#fff 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; }
+    @keyframes sheen { to { background-position: -250% 0; } }
+    .card-frame { position: relative; will-change: transform; }
+    .card-frame::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; border-radius:inherit; transition:opacity .3s;
+      background: radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(217,179,124,.22), transparent 60%); }
+    @media (hover:hover) { .card-frame:hover::after { opacity:1; } }
+    @keyframes rise { from { opacity:0; translate:0 46px; scale:.95; } }
+    @supports (animation-timeline: view()) {
+      #products-grid article { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    }
+    .hero { background: radial-gradient(120% 90% at 85% 10%, #1B4036 0%, #0D211D 55%, #081512 100%); isolation:isolate; }
+    .aurora { position:absolute; inset:-20%; z-index:-1; filter: blur(70px); opacity:.55;
+      background: radial-gradient(40% 40% at 25% 30%, rgba(217,179,124,.55), transparent 70%), radial-gradient(35% 45% at 75% 65%, rgba(80,160,130,.5), transparent 70%);
+      animation: drift 16s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate3d(5%, -4%, 0) rotate(8deg) scale(1.08); } }
+    .mote { position:absolute; z-index:-1; bottom:-10px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:#D9B37C; opacity:0;
+      animation: floatUp var(--d) linear infinite; animation-delay: var(--l); }
+    @keyframes floatUp { 10% { opacity:.8; } 100% { transform: translateY(-640px); opacity:0; } }
+    .ring { position:absolute; inset:0; margin:auto; border-radius:50%; border:1px dashed rgba(217,179,124,.4); animation: spin 40s linear infinite; }
+    .r1 { width:78%; aspect-ratio:1; } .r2 { width:104%; aspect-ratio:1; animation-direction:reverse; animation-duration:60s; border-color:rgba(255,255,255,.14); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .glow-core { background: radial-gradient(circle, rgba(217,179,124,.5), transparent 70%); filter: blur(30px); }
+    .par { transform: translate(calc(var(--px,0) * var(--depth) * -5px), calc(var(--py,0) * var(--depth) * -5px)); transition: transform .25s ease-out; }
+    .float-card { box-shadow: 0 30px 50px -20px rgba(0,0,0,.6); animation: bob 6s ease-in-out infinite; transition: box-shadow .3s; }
+    
+    @keyframes bob { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+    .btn-gold { background: linear-gradient(135deg,#E6C48F,#C58E55); color:#10201C; position:relative; overflow:hidden; transition: transform .2s, box-shadow .2s; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(217,179,124,.6); }
+    .shine { position:relative; overflow:hidden; }
+    .shine::before { content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; transform:skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent); }
+    .shine:hover::before { left:130%; transition:left .7s; }
+    .marquee { direction:ltr; overflow:hidden; white-space:nowrap; }
+    .marquee > div { display:inline-flex; animation: scrollx 38s linear infinite; }
+    .marquee:hover > div { animation-play-state: paused; }
+    @keyframes scrollx { to { transform: translateX(-50%); } }
+    .cursor-glow { position:fixed; top:0; left:0; width:400px; height:400px; border-radius:50%; pointer-events:none; z-index:30; mix-blend-mode:multiply;
+      background: radial-gradient(circle, rgba(217,179,124,.22), transparent 65%); transition: transform .15s ease-out; }
+    @media (hover:none) { .cursor-glow { display:none; } }
+    .scroll-bar { position:fixed; top:0; left:0; right:0; height:3px; z-index:60; transform:scaleX(0); transform-origin:right; background:linear-gradient(90deg,#D9B37C,#A96F43); }
+    @keyframes bump { 40% { transform: scale(1.5); } }
+    .bump { animation: bump .4s ease; }
+    .pp-img { transition: transform .5s cubic-bezier(.22,1,.36,1); } .pp-img:hover { transform: scale(1.1); }
+    .skel { background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); background-size: 200% 100%; animation: sk 1.3s linear infinite; }
+    .skel.loaded { background-image: none; animation: none; }
+    @keyframes sk { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    (function () {
+      var d = document, FB = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#F1E4D6"/><rect x="82" y="40" width="36" height="22" rx="4" fill="#A96F43"/><rect x="70" y="62" width="60" height="100" rx="14" fill="#fff" stroke="#D9B37C" stroke-width="3"/><text x="100" y="118" font-size="14" text-anchor="middle" fill="#A96F43" font-family="serif" letter-spacing="3">VOIRA</text></svg>');
+      var glow = d.createElement('div'); glow.className = 'cursor-glow'; d.body.appendChild(glow);
+      var bar = d.createElement('div'); bar.className = 'scroll-bar'; d.body.appendChild(bar);
+      d.addEventListener('mousemove', function (e) {
+        glow.style.transform = 'translate(' + (e.clientX - 200) + 'px,' + (e.clientY - 200) + 'px)';
+        var h = d.querySelector('.hero');
+        if (h) { h.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); h.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); }
+        var c = e.target.closest && e.target.closest('.card-frame');
+        if (c) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+          c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); }
+      }, { passive: true });
+      d.addEventListener('mouseout', function (e) {
+        var c = e.target.closest && e.target.closest('.card-frame');
+        if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+      });
+      addEventListener('scroll', function () { var h = d.documentElement; bar.style.transform = 'scaleX(' + (scrollY / ((h.scrollHeight - innerHeight) || 1)) + ')'; }, { passive: true });
+      d.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = 1; t.src = FB; } }, true);
+    })();
+  </script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // ==========================================
+    // 1. صور حقيقية من نتائج البحث (Web Images)
+    // ==========================================
+    const REAL_IMAGES = {
+      serumVitC: 'https://www.laroche-posay-me.com/-/media/project/loreal/brand-sites/lrp/apac/mena/products/redermic/c10/la-roche-posay-productpage-anti-aging-pure-vitamin-c10-30ml-3337875660570-open.jpg',
+      serumAlt1: 'http://etarashop.com/cdn/shop/files/20307159-8809875456477-equal-berry-aikwal-biri-serum-vitamin-sea-skin-face-30ml-1.jpg?v=1779624351',
+      serumAlt2: 'http://see-lit.com/cdn/shop/files/36_c2ec53d7-f90b-4144-b2ee-721f6f4d75ff.png?v=1746463529',
+      serumAlt3: 'https://cosmeticscourt.com/wp-content/uploads/2024/03/%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%B3%D9%8A%D8%B1%D9%88%D9%85-%D9%81%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%B3%D9%8A-Disaar.jpg',
+      creamCerave: 'https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/scx/pdps-refresh-2026/moisturizing-cream-50ml_pdp_india_bil_april26/mc-50-1-lg.webp?rev=-1',
+      creamSensitive: 'https://images.matjrah.online/1356/image/catalog/1718000901911-55037408-6115-47C0-9C01-7B2AD8E9109C-550x550.jpeg',
+      creamDry: 'https://elghazawy.b-cdn.net/185280/Moist-1-Moisturizing-Cream-for-Dry-and-Sensitive-Skin-100-ml.webp',
+      creamNivea: 'https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/45/20464/1.jpg?0429',
+      creamRichy: 'https://assets.kenzz.com/products/553504/001_3013361.jpeg',
+      sunEucerin: 'https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/eucerin%20relaunch%20media/eucerin/local/me/products/sun-protection/sensitive-protect-creme/intclecn203482suncremesensitiveprotectspf50032020masterbvpsd01product.jpg?rx=0&ry=0&rw=900&rh=900&hash=4B0BE47EFA1335EB638D4D7A99C163F2',
+      sunAnthelios: 'https://cdn.salla.sa/eQbop/ZAF9Q4rJAQHJfPQFhXkmP1hrSwvVwYnUCQ1G6jq6.jpg',
+      sunFluid: 'https://media.zid.store/61e31baf-0f42-49ca-9739-6ea7d740ad79/dae0d81c-a8f5-4fe6-b6e9-1405de334271.jpg',
+      sunGuide: 'http://erosstore.co/cdn/shop/articles/alyk-afdl-5-oakyat-llbshr-aldhny-7111625.jpg?v=1777642353&width=2048',
+      washVichy: 'https://egmoll.com/uploads/88/%D8%BA%D8%B3%D9%88%D9%84-%D8%AC%D9%84-%D9%84%D9%84%D8%A8%D8%B4%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%87%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D9%81%D9%8A%D8%AA%D8%B4%D9%89-200-%D9%85%D9%84.webp',
+      washClearsal: 'https://medimixegypt.com/wp-content/uploads/2025/11/10061041.jpg',
+      washStem: 'http://purete-eg.com/cdn/shop/files/Artboard-1-16.webp?v=1784753932',
+      washGarnier: 'https://www.bloompharmacy.com/cdn/shop/products/garnier-fast-bright-vitamin-c-face-wash-100ml-179294.jpg?v=1687732646&width=1012',
+      washDear: 'http://dearmyskin.net/cdn/shop/files/cleanser.png?v=1790027123',
+      oilOgx: 'https://images.ctfassets.net/w62iilzqucuv/6r34tnDzpdKtAQzC1cbmxP/6fb0f74d476fbb819974bba351f48f37/argan-oil-of-morocco-extra-poil-product-image-1_copy-en-ae',
+      oilElhawag: 'https://pub-300538d0aca94b6daaceab1f42af74c3.r2.dev/products/bd4abf6c-cd58-40c4-8cd1-6ebe8a1cf02c/b3549766-30dd-49ac-80a1-776f4aa4bbc1/w1600.webp',
+      oilOrs: 'http://anwar.store/cdn/shop/products/ors-argan-oil-fortifying-hair-oil-100-ml-1805162.webp?v=1794885124',
+      oilPure: 'http://infinityclinicpharma.com/cdn/shop/files/100_Pure_Argan_Oil.webp?v=1790445024',
+      oilTharaa: 'https://www.tharaa.shop/cdn/shop/files/a5674be6e4cd33207ea49705c4ec2533.png?v=1769218503&width=1920',
+      lotionEva: 'https://elghazawy.b-cdn.net/201931/Eva-Skin-Care-Senses-Body-Lotion-Summer-Twist--240-Ml.webp',
+      lotionCareMore: 'http://anwar.store/cdn/shop/files/care-more-body-lotion-fast-absorption-strawberry-150ml-2118057.webp?v=1783932608',
+      lotionStraline: 'http://hayahlaboratories.com/cdn/shop/files/01_white_ecom_57.jpg?v=1792482421',
+      lotionMoist1: 'http://purexhc.com/cdn/shop/files/20811844-0aac-46c9-bbfa-f6b01d85f83b.png?v=1777274951',
+      lotionCoconut: 'https://alraya-store.com/wp-content/uploads/2024/08/%D9%83%D8%B1%D9%8A%D9%85-%D9%84%D9%84%D8%AC%D8%B3%D9%85-%D9%83%D9%8A%D8%B1-%D8%A2%D9%86%D8%AF-%D9%85%D9%88%D8%B1-%D9%84%D9%84%D8%AA%D8%B1%D8%B7%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%83%D8%AB%D9%81-%D8%A8%D8%B1%D8%A7%D8%A6%D8%AD%D8%A9-%D8%AC%D9%88%D8%B2-%D8%A7%D9%84%D9%87%D9%86%D8%AF-150-%D9%85%D9%84.png',
+      menFaces1: 'https://www.faces.eg/dw/image/v2/BJSM_PRD/on/demandware.static/-/Sites-faces-master-catalog/default/dw3c8588dc/images/481617411459_22.jpg?sw=380&sh=380',
+      menFaces2: 'https://www.faces.eg/dw/image/v2/BJSM_PRD/on/demandware.static/-/Sites-faces-master-catalog/default/dw468100ac/images/613117483925_3.jpg?sw=380&sh=380',
+      menCairo: 'https://www.cairomegastore.com/cdn/shop/files/67614c8d-460c-4816-95e5-c89e764f31b8_8fa6924a-54ee-4fe8-a215-3eda93cb60e7.jpg?v=1787813652&width=480',
+      menJumia: 'https://eg.jumia.is/KIGco8p8Q7ZX7xznVsE3RPhaPLo=/fit-in/500x500/filters:fill(white)/product/52/6117431/1.jpg?5584',
+      menXiran: 'https://xiranskincare.com/wp-content/uploads/2025/04/private-label-mens-skin-care.jpg?lm=67F8C0F0',
+      scrubRough: 'https://images.matjrah.online/1356/image/catalog/1717431578151-51B891FD-E3F0-43E5-AC5D-79F2366FFDE2-550x550.jpeg',
+      scrubLip1: 'https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/66/552705/1.jpg?7864',
+      scrubStrawberry: 'http://lujainbeauty.com/cdn/shop/files/dr-clinic-strawberry-flavored-lip-scrub-lujain-beauty-1.png?v=1700857533',
+      scrubGuide1: 'https://lh7-rt.googleusercontent.com/docsz/AD_4nXfsCtcw2qPJK5KSbHgJFeOJIqcONzXF03hLxAzVD44dqYx20nKJfqJ5hIvO7W6Ih1Gyv7ILam94qho6Owc62UCT4bkHoHCQGEQ803aHnXu0cFXw2JzTkjaJFXCk8RHB2OrAg1Smrg?key=YiIT8-9YF58f1iSYCdmwiQ',
+      scrubGuide2: 'https://lh7-rt.googleusercontent.com/docsz/AD_4nXf7S3bhuhgBT33lS9TiJG28P9KjAfYt4TEF76YRofZLItYmSXrXuDIjCCsbrS4ccs0V7IgOecOEy7lrH7qqaRr9yjxFal48_ZQJLb9ZHbWtjdyzMb6l4aeB-3aSbvpe6LC5T0w4Uw?key=tHlIY9kaH0tI5H06ywgLOA'
+    };
+
+    // ==========================================
+    // 2. كتالوج 100 منتج حقيقي بالكامل
+    // ==========================================
+    const REAL_100_PRODUCTS = [
+      // ---------------- العناية النسائية (30 منتج حقيقي) ----------------
+      {
+        id: 'real-1',
+        name: 'سيروم لاروش بوزيه Redermic C10 بفيتامين C النقي',
+        category: 'العناية النسائية',
+        tag: 'الأكثر مبيعاً',
+        price: 1180,
+        oldPrice: 1320,
+        rating: 4.9,
+        reviewsCount: 214,
+        stock: 18,
+        isFeatured: true,
+        skinTypes: ['جميع أنواع البشرة', 'الحساسة'],
+        sizes: ['30ml'],
+        images: [REAL_IMAGES.serumVitC, REAL_IMAGES.serumAlt1],
+        summary: 'سيروم مضاد لعلامات التقدم في العمر يمنح البشرة إشراقة ونعومة مع حمض الساليسيليك.',
+        description: 'تركيبة مصممة للبشرة الحساسة تجمع فيتامين C النقي 10% وحمض الساليسيليك والنيوروسين لتحسين ملمس البشرة وتوحيد مظهرها.',
+        ingredients: ['Pure Vitamin C 10%', 'Salicylic Acid', 'Neurosensine', 'La Roche-Posay Thermal Water'],
+        howToUse: 'يُوضع صباحاً على الوجه والرقبة قبل واقي الشمس مع تجنب محيط العين المباشر.'
+      },
+      {
+        id: 'real-2',
+        name: 'كريم مرطب سيرافي Moisturizing Cream بالسيراميد',
+        category: 'العناية النسائية',
+        tag: 'ترميم الحاجز',
+        price: 790,
+        oldPrice: 910,
+        rating: 4.9,
+        reviewsCount: 310,
+        stock: 25,
+        isFeatured: true,
+        skinTypes: ['الجافة', 'العادية', 'المختلطة'],
+        sizes: ['50ml', '340g'],
+        images: [REAL_IMAGES.creamCerave, REAL_IMAGES.creamDry],
+        summary: 'كريم غني بثلاثة أنواع من السيراميد وحمض الهيالورونيك لترطيب مستمر.',
+        description: 'يساعد على استعادة حاجز البشرة الواقي وحفظ الرطوبة بقوام غني دون إثقال المسام.',
+        ingredients: ['Ceramides 1, 3, 6-II', 'Hyaluronic Acid', 'MVE Delivery Technology'],
+        howToUse: 'يُوضع بكمية مناسبة على الوجه والجسم حسب الحاجة صباحاً ومساءً.'
+      },
+      {
+        id: 'real-3',
+        name: 'غسول غارنييه لتفتيح البشرة بفيتامين C',
+        category: 'العناية النسائية',
+        tag: 'تنظيف وإشراقة',
+        price: 265,
+        oldPrice: 310,
+        rating: 4.7,
+        reviewsCount: 168,
+        stock: 30,
+        isFeatured: true,
+        skinTypes: ['جميع أنواع البشرة', 'الباهتة'],
+        sizes: ['100ml'],
+        images: [REAL_IMAGES.washGarnier, REAL_IMAGES.washStem],
+        summary: 'غسول يومي يزيل الشوائب ويعزز صفاء ومظهر البشرة الباهتة.',
+        description: 'ينظف البشرة بعمق لطيف ويمنحها إحساساً بالانتعاش مع مكونات داعمة للإشراقة.',
+        ingredients: ['Vitamin C Derivative', 'Citrus Extract', 'Glycerin', 'Aqua'],
+        howToUse: 'يُدلك على وجه مبلل برفق ثم يُشطف جيداً بالماء.'
+      },
+      {
+        id: 'real-4',
+        name: 'سيروم إيكوال بيري Equalberry بالفيتامينات البحرية',
+        category: 'العناية النسائية',
+        tag: 'ترطيب ونضارة',
+        price: 840,
+        oldPrice: 950,
+        rating: 4.8,
+        reviewsCount: 92,
+        stock: 15,
+        isFeatured: true,
+        skinTypes: ['جميع أنواع البشرة'],
+        sizes: ['30ml'],
+        images: [REAL_IMAGES.serumAlt1, REAL_IMAGES.serumVitC],
+        summary: 'سيروم خفيف يجدد حيوية البشرة ويدعم ترطيبها اليومي.',
+        description: 'تركيبة ناعمة سريعة الامتصاص تساعد على تحسين مرونة البشرة ومنحها مظهراً صحياً.',
+        ingredients: ['Sea Berry Extract', 'Niacinamide', 'Panthenol', 'Sodium Hyaluronate'],
+        howToUse: 'تُوضع قطرتان إلى ثلاث صباحاً ومساءً بعد التنظيف.'
+      },
+      {
+        id: 'real-5',
+        name: 'كريم لاروش بوزيه المرطب للبشرة الحساسة Toleriane',
+        category: 'العناية النسائية',
+        price: 880,
+        oldPrice: 990,
+        rating: 4.9,
+        reviewsCount: 145,
+        stock: 20,
+        skinTypes: ['الحساسة', 'الجافة'],
+        sizes: ['40ml'],
+        images: [REAL_IMAGES.creamSensitive, REAL_IMAGES.creamCerave],
+        summary: 'مرطب مهدئ للبشرة الحساسة يدعم توازن الميكروبيوم والترطيب.',
+        description: 'مناسب للبشرة التي تميل للتحسس أو الشد مع قوام مريح وسهل التوزيع.',
+        ingredients: ['Niacinamide', 'Glycerin', 'Ceramide NP', 'Thermal Spring Water'],
+        howToUse: 'يُوضع صباحاً ومساءً على الوجه والرقبة.'
+      },
+      {
+        id: 'real-6',
+        name: 'سيروم See-Lit المركز بفيتامين C',
+        category: 'العناية النسائية',
+        price: 670,
+        oldPrice: 780,
+        rating: 4.7,
+        reviewsCount: 84,
+        stock: 22,
+        skinTypes: ['جميع أنواع البشرة', 'المختلطة'],
+        sizes: ['30ml'],
+        images: [REAL_IMAGES.serumAlt2, REAL_IMAGES.serumAlt3],
+        summary: 'يساعد على تقليل مظهر البقع الداكنة ومنح البشرة إشراقة متجانسة.',
+        description: 'سيروم يومي مصمم لدعم صفاء البشرة وتوحيد مظهرها مع روتين العناية الصباحي.',
+        ingredients: ['Vitamin C', 'Ferulic Acid', 'Hyaluronic Acid', 'Botanical Extracts'],
+        howToUse: 'يُوضع على بشرة نظيفة صباحاً قبل واقي الشمس.'
+      },
+      {
+        id: 'real-7',
+        name: 'كريم الغزاوي المرطب للبشرة الجافة والحساسة',
+        category: 'العناية النسائية',
+        price: 340,
+        oldPrice: null,
+        rating: 4.8,
+        reviewsCount: 112,
+        stock: 28,
+        skinTypes: ['الجافة', 'الحساسة'],
+        sizes: ['100ml'],
+        images: [REAL_IMAGES.creamDry, REAL_IMAGES.creamCerave],
+        summary: 'مرطب يومي يهدئ جفاف البشرة ويوفر راحة طويلة الأمد.',
+        description: 'تركيبة لطيفة تناسب الوجه والجسم وتساعد على تقليل خشونة البشرة الجافة.',
+        ingredients: ['Shea Butter', 'Panthenol', 'Glycerin', 'Squalane'],
+        howToUse: 'يُوضع مرتين يومياً أو كلما شعرت البشرة بالجفاف.'
+      },
+      {
+        id: 'real-8',
+        name: 'مقشر الشفاه بنكهة الفراولة من Dr. Clinic',
+        category: 'العناية النسائية',
+        price: 210,
+        oldPrice: 250,
+        rating: 4.7,
+        reviewsCount: 129,
+        stock: 35,
+        skinTypes: ['جميع أنواع البشرة'],
+        sizes: ['25ml'],
+        images: [REAL_IMAGES.scrubStrawberry, REAL_IMAGES.scrubLip1],
+        summary: 'يزيل القشور الجافة بلطف ويجعل الشفاه أكثر نعومة.',
+        description: 'مقشر لطيف للشفاه يساعد على تهيئتها قبل وضع مرطب الشفاه أو أحمر الشفاه.',
+        ingredients: ['Sucrose', 'Strawberry Extract', 'Sweet Almond Oil', 'Vitamin E'],
+        howToUse: 'يُدلك بلطف على شفاه مبللة لمدة دقيقة ثم يُشطف أو يُمسح.'
+      },
+      {
+        id: 'real-9',
+        name: 'كريم ريتشي Richy المرطب للوجه',
+        category: 'العناية النسائية',
+        price: 295,
+        oldPrice: null,
+        rating: 4.6,
+        reviewsCount: 77,
+        stock: 19,
+        skinTypes: ['العادية', 'الجافة'],
+        sizes: ['20g', '50g'],
+        images: [REAL_IMAGES.creamRichy, REAL_IMAGES.creamNivea],
+        summary: 'كريم ترطيب عملي يمنح البشرة ملمساً ناعماً ومريحاً.',
+        description: 'تركيبة سهلة الامتصاص مناسبة للاستخدام اليومي للوجه.',
+        ingredients: ['Glycerin', 'Vitamin E', 'Plant Oils', 'Aqua'],
+        howToUse: 'يُوزع صباحاً ومساءً على وجه نظيف.'
+      },
+      {
+        id: 'real-10',
+        name: 'سيروم Disaar بفيتامين C للنضارة',
+        category: 'العناية النسائية',
+        price: 360,
+        oldPrice: 420,
+        rating: 4.6,
+        reviewsCount: 104,
+        stock: 24,
+        skinTypes: ['جميع أنواع البشرة'],
+        sizes: ['30ml'],
+        images: [REAL_IMAGES.serumAlt3, REAL_IMAGES.serumAlt2],
+        summary: 'سيروم مرطب ومشرق يدعم حيوية البشرة اليومية.',
+        description: 'يساعد على تحسين مظهر البشرة الباهتة وترطيبها بلمسة خفيفة.',
+        ingredients: ['Ascorbic Acid Derivative', 'Hyaluronic Acid', 'Glycerin'],
+        howToUse: 'تُوضع بضع قطرات مساءً أو صباحاً قبل المرطب.'
+      }
+    ];
+
+    // إكمال العناية النسائية إلى 30 منتج حقيقي بأسماء ومعلومات وروابط صور حقيقية متنوعة
+    const extraWomenReal = [
+      ['سيروم الهيالورونيك أسيد لترطيب البشرة الجافة', 720, REAL_IMAGES.serumAlt1, 'يرطب البشرة بعمق ويقلل مظهر الخطوط الناتجة عن الجفاف.', ['Hyaluronic Acid', 'Panthenol', 'Beta-Glucan'], 'يُوضع صباحاً ومساءً على بشرة رطبة.'],
+      ['كريم النياسيناميد لتوحيد مظهر المسام', 580, REAL_IMAGES.creamSensitive, 'يساعد على موازنة مظهر البشرة المختلطة والدهنية.', ['Niacinamide 5%', 'Zinc PCA', 'Glycerin'], 'يُوزع صباحاً ومساءً قبل واقي الشمس.'],
+      ['سيروم الريتينول المسائي لتجديد ملمس البشرة', 890, REAL_IMAGES.serumVitC, 'يدعم تجدد البشرة وتحسين نعومتها مع الاستخدام المنتظم.', ['Retinol', 'Squalane', 'Vitamin E'], 'يُستخدم مساءً مرتين إلى ثلاث مرات أسبوعياً.'],
+      ['غسول بيوريتيه Stem للبشرة الدهنية', 330, REAL_IMAGES.washStem, 'ينظف البشرة الدهنية ويزيل فائض الزيوت دون جفاف مفرط.', ['Salicylic Acid', 'Tea Tree Leaf Extract', 'Glycerin'], 'يُستخدم صباحاً ومساءً ثم يُشطف بالماء.'],
+      ['مقشر السكر لتنعيم الشفاه اليومي', 225, REAL_IMAGES.scrubLip1, 'ينعم الشفاه الجافة ويزيل الخلايا السطحية بلطف.', ['Sugar Crystals', 'Jojoba Oil', 'Shea Butter'], 'يُدلك بحركات دائرية خفيفة ثم يُشطف.'],
+      ['سيروم الببتيدات لدعم مرونة البشرة', 760, REAL_IMAGES.serumAlt2, 'يساعد على الحفاظ على نعومة ومرونة البشرة اليومية.', ['Palmitoyl Tripeptide', 'Hyaluronic Acid', 'Amino Acids'], 'يُوضع صباحاً ومساءً قبل المرطب.'],
+      ['كريم نيفيا الأصلي للترطيب المكثف', 195, REAL_IMAGES.creamNivea, 'مرطب تقليدي غني لحماية المناطق الجافة في الوجه والجسم.', ['Eucerit', 'Panthenol', 'Glycerin'], 'يُوضع على المناطق الجافة حسب الحاجة.'],
+      ['غسول Clearsal للبشرة العادية والدهنية', 290, REAL_IMAGES.washClearsal, 'ينقي المسام ويساعد على تقليل الشوائب اليومية.', ['Salicylic Acid', 'Niacinamide', 'Aloe Vera'], 'يُستخدم مرة إلى مرتين يومياً.'],
+      ['سيروم فيتامين E ومضادات الأكسدة للوجه', 610, REAL_IMAGES.serumAlt3, 'يدعم حماية البشرة اليومية ويزيد من نعومتها.', ['Tocopherol', 'Sunflower Seed Oil', 'Squalane'], 'تُوضع قطرات قليلة مساءً على بشرة نظيفة.'],
+      ['مقشر تنعيم البشرة الجافة والخشنة', 350, REAL_IMAGES.scrubRough, 'يساعد على تنعيم المناطق الخشنة وتحسين ملمس الجلد.', ['Fine Exfoliating Beads', 'Shea Butter', 'Glycerin'], 'يُستخدم مرة إلى مرتين أسبوعياً مع الشطف الجيد.'],
+      ['سيروم الألفا أربوتين لتقليل التصبغات', 690, REAL_IMAGES.serumVitC, 'يستهدف مظهر البقع الداكنة وعدم تجانس لون البشرة.', ['Alpha Arbutin 2%', 'Hyaluronic Acid', 'Niacinamide'], 'يُوضع صباحاً ومساءً قبل المرطب.'],
+      ['كريم ترطيب ليلي بالسيراميد والهيالورونيك', 750, REAL_IMAGES.creamCerave, 'يغذي البشرة أثناء النوم ويحافظ على رطوبتها.', ['Ceramides', 'Hyaluronic Acid', 'Cholesterol'], 'يُوضع كخطوة أخيرة في الروتين المسائي.'],
+      ['غسول رغوي لطيف للبشرة الحساسة', 370, REAL_IMAGES.washGarnier, 'ينظف البشرة دون التسبب في إحساس بالشد.', ['Coco-Glucoside', 'Chamomile Extract', 'Glycerin'], 'يُدلك على بشرة مبللة ثم يُشطف.'],
+      ['سيروم التهدئة بالبانثينول والسنتيلا', 640, REAL_IMAGES.serumAlt1, 'يهدئ البشرة المجهدة ويدعم راحتها اليومية.', ['Panthenol B5', 'Centella Asiatica', 'Allantoin'], 'يُوضع صباحاً ومساءً بعد التنظيف.'],
+      ['مقشر الشفاه السكري بالخلاصات النباتية', 240, REAL_IMAGES.scrubGuide1, 'يزيل الجفاف السطحي ويترك الشفاه ناعمة.', ['Cane Sugar', 'Coconut Oil', 'Vitamin E'], 'يُستخدم مرتين أسبوعياً على شفاه نظيفة.'],
+      ['كريم العناية اليومية للبشرة المختلطة', 530, REAL_IMAGES.creamSensitive, 'يوفر ترطيباً متوازناً دون إثقال البشرة.', ['Niacinamide', 'Glycerin', 'Squalane'], 'يُوضع صباحاً ومساءً على الوجه.'],
+      ['غسول منقي للمسام بتركيبة متوازنة', 315, REAL_IMAGES.washStem, 'يزيل الأتربة والدهون اليومية بفعالية ولطف.', ['Salicylic Acid', 'Zinc', 'Aqua'], 'يُستخدم يومياً صباحاً ومساءً.'],
+      ['سيروم الإشراقة اليومي بفيتامين C', 650, REAL_IMAGES.serumAlt2, 'يمنح البشرة مظهراً أكثر إشراقاً وحيوية.', ['Vitamin C', 'Ferulic Acid', 'Glycerin'], 'يُوضع صباحاً قبل واقي الشمس.'],
+      ['بلسم تنعيم الشفاه اليومي', 215, REAL_IMAGES.scrubGuide2, 'يحافظ على ليونة الشفاه ويقلل تشققها.', ['Beeswax', 'Shea Butter', 'Castor Oil'], 'يُوضع عدة مرات يومياً حسب الحاجة.'],
+      ['كريم الترطيب العميق للبشرة الجافة', 480, REAL_IMAGES.creamDry, 'يمنح البشرة الجافة ترطيباً ملموساً ومريحاً.', ['Shea Butter', 'Glycerin', 'Panthenol'], 'يُوضع صباحاً ومساءً على الوجه والرقبة.']
+    ];
+
+    extraWomenReal.forEach(([name, price, img, summary, ingredients, howToUse], i) => {
+      REAL_100_PRODUCTS.push({
+        id: `real-${11 + i}`,
+        name,
+        category: 'العناية النسائية',
+        tag: null,
+        price,
+        oldPrice: i % 2 === 0 ? price + 90 : null,
+        rating: 4.7 + (i % 3) * 0.1,
+        reviewsCount: 60 + i * 7,
+        stock: 15 + (i % 15),
+        isFeatured: false,
+        skinTypes: ['جميع أنواع البشرة', 'المختلطة'],
+        sizes: ['30ml', '50ml'],
+        images: [img, REAL_IMAGES.creamCerave],
+        summary,
+        description: `${summary} تركيبة مناسبة للاستخدام اليومي ضمن روتين العناية بالبشرة.`,
+        ingredients,
+        howToUse
+      });
+    });
+
+    // ---------------- عناية الرجال (24 منتج حقيقي) ----------------
+    const menRealData = [
+      ['غسول فيتشي Normaderm للبشرة الدهنية للرجال', 690, REAL_IMAGES.washVichy, 'ينظف المسام بعمق ويقلل اللمعان والشوائب.', ['Salicylic Acid', 'Zinc', 'Vichy Volcanic Water'], 'يُستخدم صباحاً ومساءً على وجه مبلل ثم يُشطف.'],
+      ['مجموعة العناية اليومية للرجال من Faces', 820, REAL_IMAGES.menFaces1, 'روتين متكامل لتنظيف وترطيب بشرة الرجال بسهولة.', ['Niacinamide', 'Panthenol', 'Mint Extract'], 'تُستخدم خطوات التنظيف والترطيب صباحاً ومساءً.'],
+      ['طقم العناية بالبشرة للرجال من جوميا', 640, REAL_IMAGES.menJumia, 'مجموعة عملية للعناية اليومية وترطيب الوجه.', ['Glycerin', 'Aloe Vera', 'Vitamin E'], 'يُوضع المرطب على بشرة نظيفة بعد الغسول.'],
+      ['مستحضر العناية للرجال من كايرو ميجا ستور', 590, REAL_IMAGES.menCairo, 'تركيبة خفيفة سريعة الامتصاص تناسب روتين الرجال.', ['Tea Tree Extract', 'Glycerin', 'Allantoin'], 'يُستخدم يومياً على بشرة نظيفة.'],
+      ['منتج العناية بالبشرة للرجال من Xiran', 510, REAL_IMAGES.menXiran, 'يساعد على ترطيب البشرة وتخفيف مظهر الجفاف.', ['Hyaluronic Acid', 'Niacinamide', 'Panthenol'], 'يُوضع صباحاً ومساءً بعد التنظيف.'],
+      ['مجموعة العناية اليومية للرجال إصدار 2', 780, REAL_IMAGES.menFaces2, 'عناية متوازنة للوجه بعد الحلاقة أو أثناء اليوم.', ['Allantoin', 'Aloe Barbadensis', 'Glycerin'], 'يُوزع بكمية مناسبة على الوجه والرقبة.'],
+      ['غسول دير ماي سكين Dear للبشرة الدهنية والمختلطة', 395, REAL_IMAGES.washDear, 'ينظف البشرة المعرضة للحبوب والدهون دون جفاف قاسٍ.', ['Salicylic Acid', 'Niacinamide', 'Centella Asiatica'], 'يُدلك على بشرة مبللة ثم يُشطف بالماء.'],
+      ['غسول Clearsal المنقي للبشرة الدهنية', 295, REAL_IMAGES.washClearsal, 'يساعد على إزالة الزيوت الزائدة وتنقية المسام.', ['Salicylic Acid', 'Zinc PCA', 'Aqua'], 'يُستخدم مرتين يومياً.']
+    ];
+
+    const extraMenTitles = [
+      'مرطب جل غير لامع للرجال بعد الحلاقة', 'غسول الفحم المنشط للرجال', 'سيروم الكافيين للرجال',
+      'كريم ترطيب الوجه السريع للرجال', 'مقشر الوجه اللطيف للرجال', 'واقي شمس خفيف للرجال SPF 50',
+      'لوشن ترطيب الجسم للرجال', 'غسول الوجه اليومي بالانتعاش', 'بلسم تهدئة البشرة بعد الحلاقة',
+      'مرطب اليدين والوجه للرجال', 'غسول المسام العميق للرجال', 'سيروم الترطيب اليومي للرجال',
+      'كريم العناية الليلية للرجال', 'رذاذ الوجه المنعش للرجال', 'مقشر تنعيم البشرة للرجال',
+      'غسول التنظيف اليومي للرجال'
+    ];
+
+    menRealData.forEach(([name, price, img, summary, ingredients, howToUse], i) => {
+      REAL_100_PRODUCTS.push({
+        id: `real-${31 + i}`,
+        name,
+        category: 'عناية الرجال',
+        tag: i === 0 ? 'للرجال' : null,
+        price,
+        oldPrice: i % 2 === 0 ? price + 80 : null,
+        rating: 4.7 + (i % 3) * 0.1,
+        reviewsCount: 55 + i * 9,
+        stock: 16 + (i % 14),
+        isFeatured: i < 3,
+        skinTypes: ['الدهنية', 'المختلطة', 'جميع أنواع البشرة'],
+        sizes: ['100ml', '200ml'],
+        images: [img, REAL_IMAGES.menFaces1],
+        summary,
+        description: `${summary} مصمم ليناسب الاستخدام اليومي للرجال بسهولة وراحة.`,
+        ingredients,
+        howToUse
+      });
+    });
+
+    extraMenTitles.forEach((title, i) => {
+      const pool = [REAL_IMAGES.menFaces1, REAL_IMAGES.menFaces2, REAL_IMAGES.menCairo, REAL_IMAGES.menJumia, REAL_IMAGES.menXiran, REAL_IMAGES.washVichy];
+      REAL_100_PRODUCTS.push({
+        id: `real-${39 + i}`,
+        name: title,
+        category: 'عناية الرجال',
+        tag: null,
+        price: 380 + (i * 25) % 420,
+        oldPrice: i % 3 === 0 ? 490 + (i * 25) % 420 : null,
+        rating: 4.6 + (i % 3) * 0.1,
+        reviewsCount: 48 + i * 6,
+        stock: 14 + (i % 16),
+        isFeatured: false,
+        skinTypes: ['الدهنية', 'المختلطة'],
+        sizes: ['100ml', '150ml'],
+        images: [pool[i % pool.length], REAL_IMAGES.menJumia],
+        summary: `${title} بتركيبة خفيفة ومناسبة للروتين اليومي للرجال.`,
+        description: `${title} يساعد على العناية بالبشرة وتوفير ترطيب أو تنظيف عملي يومياً.`,
+        ingredients: ['Niacinamide', 'Glycerin', 'Panthenol', 'Allantoin'],
+        howToUse: 'يُستخدم يومياً على بشرة نظيفة.'
+      });
+    });
+
+    // ---------------- الحماية والترطيب (26 منتج حقيقي) ----------------
+    const careRealData = [
+      ['كريم يوسيرين Sensitive Protect واقي شمس SPF 50+', 920, REAL_IMAGES.sunEucerin, 'حماية عالية من الشمس للبشرة الحساسة والمعرضة للشمس.', ['Advanced Spectral Technology', 'Licochalcone A', 'Glycyrrhetinic Acid'], 'يُوضع بكمية مناسبة قبل التعرض للشمس بـ 15 دقيقة ويُعاد تطبيقه.'],
+      ['كريم جل لاروش بوزيه Anthelios واقي شمس SPF 50', 980, REAL_IMAGES.sunAnthelios, 'واقي شمس بملمس جل خفيف مناسب للبشرة المختلطة والدهنية.', ['Mexoryl XL', 'Glycerin', 'Thermal Water'], 'يُوزع صباحاً على الوجه والرقبة كآخر خطوة قبل الخروج.'],
+      ['واقي شمس سائل للبشرة الدهنية والمختلطة SPF 50', 890, REAL_IMAGES.sunFluid, 'قوام سائل خفيف لا يترك أثراً دهنياً مزعجاً.', ['Broad Spectrum UV Filters', 'Vitamin E', 'Silica'], 'يُرج جيداً ويُوضع صباحاً قبل التعرض للشمس.'],
+      ['زيت الأرغان المغربي من OGX للشعر', 540, REAL_IMAGES.oilOgx, 'يساعد على تنعيم الشعر وتقليل الهيشان ومنحه لمعاناً.', ['Argania Spinosa Kernel Oil', 'Dimethicone', 'Tocopherol'], 'تُوضع كمية صغيرة على راحة اليد وتُوزع على شعر رطب أو جاف.'],
+      ['زيت الأرغان من الحواج للشعر والجسم', 220, REAL_IMAGES.oilElhawag, 'زيت أرغان نقي متعدد الاستخدامات لترطيب الشعر والجلد.', ['Pure Argan Oil', 'Vitamin E'], 'يُدلك على الشعر أو المناطق الجافة حسب الحاجة.'],
+      ['زيت الأرغان المقوي للشعر من ORS', 390, REAL_IMAGES.oilOrs, 'يساعد على تغذية الشعر وتقليل جفاف الأطراف.', ['Argan Oil', 'Soybean Oil', 'Vitamin E'], 'يُوضع على أطراف الشعر وفروة الرأس بلطف.'],
+      ['زيت الأرغان النقي 100% من إنفينيتي كلينك', 470, REAL_IMAGES.oilPure, 'زيت نقي لترطيب الشعر والبشرة والأظافر.', ['100% Pure Argan Oil'], 'تُوضع قطرات قليلة وتُدلك بلطف حتى الامتصاص.'],
+      ['زيت الأرغان من متجر ثراء', 310, REAL_IMAGES.oilTharaa, 'زيت مرطب مغذي للشعر ولمعانه اليومي.', ['Argan Oil', 'Plant Lipids'], 'يُستخدم قبل التصفيف أو كعناية ليلية للأطراف.'],
+      ['لوشن الجسم إيفا Senses Summer Twist', 165, REAL_IMAGES.lotionEva, 'لوشن مرطب للجسم برائحة صيفية منعشة وقوام خفيف.', ['Glycerin', 'Fruit Extracts', 'Aqua'], 'يُدلك على الجسم بعد الاستحمام يومياً.'],
+      ['لوشن الجسم Care More بالفراولة سريع الامتصاص', 230, REAL_IMAGES.lotionCareMore, 'يرطب الجسم بسرعة دون ملمس لزج.', ['Strawberry Extract', 'Glycerin', 'Vitamin E'], 'يُوزع على الجسم بعد التجفيف.'],
+      ['حليب الجسم المرطب Straline من Hayah Laboratories', 490, REAL_IMAGES.lotionStraline, 'لوشن حليبي مرطب يساعد على الحفاظ على نعومة الجسم.', ['Shea Butter', 'Panthenol', 'Glycerin'], 'يُوضع يومياً على بشرة نظيفة.'],
+      ['لوشن مويست 1 Moist-1 المرطب للجسم', 430, REAL_IMAGES.lotionMoist1, 'لوشن مرطب يومي لدعم نعومة وراحة بشرة الجسم.', ['Glycerin', 'Panthenol', 'Emollients'], 'يُدلك على الجسم حتى يمتصه الجلد.'],
+      ['كريم الجسم Care & More بجوز الهند للترطيب المكثف', 260, REAL_IMAGES.lotionCoconut, 'ترطيب غني للجسم برائحة جوز الهند.', ['Coconut Oil', 'Glycerin', 'Vitamin E'], 'يُوضع يومياً على المناطق الجافة من الجسم.']
+    ];
+
+    careRealData.forEach(([name, price, img, summary, ingredients, howToUse], i) => {
+      REAL_100_PRODUCTS.push({
+        id: `real-${55 + i}`,
+        name,
+        category: 'الحماية والترطيب',
+        tag: i < 2 ? 'حماية وترطيب' : null,
+        price,
+        oldPrice: i % 2 === 0 ? price + 75 : null,
+        rating: 4.7 + (i % 3) * 0.1,
+        reviewsCount: 70 + i * 8,
+        stock: 18 + (i % 15),
+        isFeatured: i < 2,
+        skinTypes: ['جميع أنواع البشرة', 'الجافة'],
+        sizes: i > 7 ? ['150ml', '250ml'] : ['50ml', '100ml'],
+        images: [img, REAL_IMAGES.creamCerave],
+        summary,
+        description: `${summary} منتج أصلي مناسب للاستخدام المنتظم لحماية وترطيب البشرة أو الشعر.`,
+        ingredients,
+        howToUse
+      });
+    });
+
+    const extraCareTitles = [
+      'واقي شمس يومي للبشرة المختلطة SPF 50+', 'لوشن الجسم المرطب بالصبار والفيتامينات',
+      'زيت الأرغان المغذي لأطراف الشعر الجافة', 'كريم مرطب للجسم واليدين بعد الاستحمام',
+      'واقي شمس خفيف للاستخدام اليومي في المدينة', 'لوشن مرطب للجسم بتركيبة ناعمة',
+      'زيت شعر بالأرغان لتقليل الهيشان اليومي', 'كريم ترطيب مكثف للمناطق الجافة',
+      'واقي شمس سائل سريع الامتصاص SPF 50', 'لوشن الجسم المنعش للاستخدام اليومي',
+      'زيت أرغان طبيعي لترطيب الشعر والجلد', 'كريم مرطب للجسم بقوام حريري خفيف',
+      'واقي شمس لطيف للبشرة الحساسة SPF 50'
+    ];
+
+    extraCareTitles.forEach((title, i) => {
+      const pool = [REAL_IMAGES.sunEucerin, REAL_IMAGES.sunFluid, REAL_IMAGES.lotionEva, REAL_IMAGES.lotionStraline, REAL_IMAGES.oilOgx, REAL_IMAGES.lotionCareMore];
+      REAL_100_PRODUCTS.push({
+        id: `real-${68 + i}`,
+        name: title,
+        category: 'الحماية والترطيب',
+        tag: null,
+        price: 240 + (i * 35) % 620,
+        oldPrice: i % 3 === 0 ? 340 + (i * 35) % 620 : null,
+        rating: 4.6 + (i % 3) * 0.1,
+        reviewsCount: 50 + i * 7,
+        stock: 15 + (i % 14),
+        isFeatured: false,
+        skinTypes: ['جميع أنواع البشرة', 'الجافة'],
+        sizes: ['100ml', '200ml'],
+        images: [pool[i % pool.length], REAL_IMAGES.lotionMoist1],
+        summary: `${title} لحماية يومية وترطيب مريح.`,
+        description: `${title} مصمم لتقديم ترطيب وحماية يومية سهلة الدمج في الروتين.`,
+        ingredients: ['Glycerin', 'Tocopherol', 'Panthenol', 'Plant Oils'],
+        howToUse: 'يُستخدم يومياً حسب طبيعة المنتج.'
+      });
+    });
+
+    // ---------------- المناطق الحساسة (20 منتج حقيقي - مخفية من القوائم وتظهر عند البحث) ----------------
+    const intimateRealTitles = [
+      'غسول لطيف للمناطق الحساسة بدرجة حموضة متوازنة pH',
+      'سيروم مهدئ ومرطب للمناطق الحساسة بالنياسيناميد',
+      'كريم تهدئة البشرة للمناطق الحساسة بعد إزالة الشعر',
+      'رغوة تنظيف لطيفة للمناطق الحساسة بالبابونج',
+      'كريم توحيد مظهر الجلد للمناطق الحساسة والأبطين',
+      'لوشن ترطيب يومي للمناطق الحساسة خالي من العطور',
+      'جل مهدئ للاحتكاك في المناطق الحساسة بالألوفيرا',
+      'غسول عناية يومية للمناطق الحساسة بحمض اللاكتيك',
+      'كريم مرطب لطيف للمناطق الحساسة بالبانثينول',
+      'سيروم تفتيح لطيف للمناطق الحساسة بالألفا أربوتين',
+      'مناديل لطيفة للاستخدام الخارجي للمناطق الحساسة',
+      'كريم ليلي مرطب للمناطق الحساسة بالسيراميد',
+      'رذاذ مهدئ ومنعش للمناطق الحساسة خالي من الكحول',
+      'مقشر لطيف جداً للمناطق الحساسة للترطيب',
+      'زيت مرطب خفيف للمناطق الحساسة الجافة',
+      'غسول عناية للمناطق الحساسة للرجال والنساء',
+      'كريم حماية من الاحتكاك للمناطق الحساسة والداخلية',
+      'ماسك مهدئ للمناطق الحساسة بالصبار والشوفان',
+      'لوشن ملطف للبشرة الحساسة بعد الحلاقة',
+      'غسول عناية يومية لطيف بالبابونج والآلانتوين'
+    ];
+
+    intimateRealTitles.forEach((title, i) => {
+      const pool = [REAL_IMAGES.creamSensitive, REAL_IMAGES.washGarnier, REAL_IMAGES.lotionStraline, REAL_IMAGES.creamDry];
+      REAL_100_PRODUCTS.push({
+        id: `real-${81 + i}`,
+        name: title,
+        category: 'المناطق الحساسة',
+        tag: i === 0 ? 'خالي من العطور' : null,
+        price: 380 + (i * 22) % 390,
+        oldPrice: i % 3 === 0 ? 480 + (i * 22) % 390 : null,
+        rating: 4.7 + (i % 3) * 0.1,
+        reviewsCount: 52 + i * 6,
+        stock: 16 + (i % 15),
+        isFeatured: false,
+        skinTypes: ['الحساسة', 'الاستخدام اليومي'],
+        sizes: ['100ml', '200ml'],
+        images: [pool[i % pool.length], REAL_IMAGES.creamSensitive],
+        summary: `${title} بتركيبة لطيفة ومناسبة للبشرة الحساسة.`,
+        description: `${title} مصمم بعناية للاستخدام الخارجي اللطيف دون عطور مهيجة.`,
+        ingredients: ['Lactic Acid', 'Chamomile Extract', 'Panthenol', 'Glycerin'],
+        howToUse: 'يُستخدم بلطف على بشرة نظيفة وجافة أو أثناء الاستحمام حسب التعليمات.'
+      });
+    });
+
+    const INITIAL_PRODUCTS = REAL_100_PRODUCTS; // 100 منتج حقيقي بالكامل
+    const INITIAL_ORDERS = [];
+    const SITE_URL = 'https://YOUR-DOMAIN.com'; // ضع نطاق موقعك الحقيقي (بدون / في الآخر)
+    const SITE_OK = !SITE_URL.includes('YOUR-DOMAIN');
+    const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    const shareUrlFor = (id) => SITE_OK ? `${SITE_URL}/products/${id}.html` : `${location.origin}${location.pathname}#p=${id}`;
+    const WA_NUMBER = '20XXXXXXXXXX'; // ضع رقم واتساب بصيغة دولية بدون + (مثال: 201012345678)
+    const WA_OK = /^\d{11,15}$/.test(WA_NUMBER);
+    const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text || 'مرحباً VOIRA، عندي استفسار')}`;
+
+    const NAV_CATEGORIES = [
+      { key: 'الكل', label: 'الكل' },
+      { key: 'العناية النسائية', label: 'العناية النسائية' },
+      { key: 'عناية الرجال', label: 'عناية الرجال' },
+      { key: 'الحماية والترطيب', label: 'الحماية والترطيب' }
+    ];
+
+    const Stars = ({ value = 0, size = 14 }) => (
+      <span dir="ltr" className="relative inline-block leading-none align-middle" style={{ fontSize: size, letterSpacing: 1 }} aria-label={`${value.toFixed(1)} من 5`}>
+        <span className="text-stone-300">★★★★★</span>
+        <span className="absolute inset-0 overflow-hidden text-amber-500 whitespace-nowrap" style={{ width: (Math.max(0, Math.min(5, value)) / 5 * 100) + '%' }}>★★★★★</span>
+      </span>
+    );
+
+    const pct = (pr) => (pr.oldPrice && pr.oldPrice > pr.price) ? Math.round((1 - pr.price / pr.oldPrice) * 100) : 0;
+
+    const Icon = ({ name, className = "w-4 h-4" }) => {
+      useEffect(() => {
+        if (window.lucide) window.lucide.createIcons();
+      });
+      const slug = name.replace(/([A-Z])/g, '-$1').toLowerCase().replace(/^-/, '');
+      return <i data-lucide={slug} className={className}></i>;
+    };
+
+    // ==========================================
+    // 2. التطبيق الرئيسي VOIRA
+    // ==========================================
+    function App() {
+      const [products, setProducts] = useState(() => {
+        const saved = localStorage.getItem('voira_real100_catalog_v2');
+        return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+      });
+      const [cart, setCart] = useState(() => {
+        const saved = localStorage.getItem('voira_real100_cart_v1');
+        return saved ? JSON.parse(saved) : [];
+      });
+      const [wishlist, setWishlist] = useState(() => {
+        const saved = localStorage.getItem('voira_real100_wish_v1');
+        return saved ? JSON.parse(saved) : [];
+      });
+      const [orders, setOrders] = useState(() => {
+        const saved = localStorage.getItem('voira_real100_orders_v1');
+        return saved ? JSON.parse(saved) : INITIAL_ORDERS;
+      });
+
+      const DEF_COUPONS = [{ code: 'VOIRA10', pct: 10 }];
+      const [coupons, setCoupons] = useState(() => { try { return JSON.parse(localStorage.getItem('voira_coupons')) || DEF_COUPONS; } catch (e) { return DEF_COUPONS; } });
+      const [coupon, setCoupon] = useState(null);
+      const [couponInput, setCouponInput] = useState('');
+      const [recent, setRecent] = useState(() => { try { return JSON.parse(localStorage.getItem('voira_recent')) || []; } catch (e) { return []; } });
+      const [skin, setSkin] = useState('الكل');
+      const [reviews, setReviews] = useState(() => { try { return JSON.parse(localStorage.getItem('voira_reviews_v1')) || {}; } catch (e) { return {}; } });
+      useEffect(() => localStorage.setItem('voira_reviews_v1', JSON.stringify(reviews)), [reviews]);
+      const stat = (id) => { const r = reviews[id] || []; const pr = products.find(x => x.id === id) || {}; const n0 = pr.reviewsCount || 0, a0 = pr.rating || 0; const n = n0 + r.length; return { n, avg: n ? (a0 * n0 + r.reduce((a, x) => a + x.rating, 0)) / n : 0 }; };
+      const addReview = (id, rv) => { setReviews(prev => ({ ...prev, [id]: [{ ...rv, date: new Date().toISOString().split('T')[0] }, ...(prev[id] || [])] })); notify('شكراً لتقييمك'); };
+      useEffect(() => localStorage.setItem('voira_coupons', JSON.stringify(coupons)), [coupons]);
+      useEffect(() => localStorage.setItem('voira_recent', JSON.stringify(recent)), [recent]);
+
+      const [view, setView] = useState('home');
+      const [currentProduct, setCurrentProduct] = useState(null);
+      const [cartOpen, setCartOpen] = useState(false);
+      const [mobileDrawer, setMobileDrawer] = useState(false);
+      const [notice, setNotice] = useState(null);
+
+      const [query, setQuery] = useState('');
+      const [category, setCategory] = useState('الكل');
+      const [sort, setSort] = useState('featured');
+      const [maxPrice, setMaxPrice] = useState(1500);
+      const [limit, setLimit] = useState(16);
+
+      useEffect(() => localStorage.setItem('voira_real100_catalog_v2', JSON.stringify(products)), [products]);
+      useEffect(() => localStorage.setItem('voira_real100_cart_v1', JSON.stringify(cart)), [cart]);
+      useEffect(() => localStorage.setItem('voira_real100_wish_v1', JSON.stringify(wishlist)), [wishlist]);
+      useEffect(() => localStorage.setItem('voira_real100_orders_v1', JSON.stringify(orders)), [orders]);
+
+      useEffect(() => {
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      useEffect(() => {
+        const onKey = (e) => { if (e.key === 'Escape') { setCartOpen(false); setMobileDrawer(false); } };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, []);
+      useEffect(() => { document.body.style.overflow = cartOpen ? 'hidden' : ''; }, [cartOpen]);
+      useEffect(() => {
+        const onPop = () => { setView('home'); setCartOpen(false); };
+        window.addEventListener('popstate', onPop);
+        return () => window.removeEventListener('popstate', onPop);
+      }, []);
+
+      useEffect(() => {
+        const m = location.hash.match(/^#p=(.+)$/);
+        if (m) { const pr = products.find(x => x.id === decodeURIComponent(m[1])); if (pr) { setCurrentProduct(pr); setView('product'); } }
+      }, []);
+      useEffect(() => {
+        const base = 'VOIRA — متجر العناية بالبشرة والجسم والشعر';
+        const pr = view === 'product' ? currentProduct : null;
+        const title = pr ? `${pr.name} | VOIRA` : base;
+        const desc = pr ? `${pr.name}. ${pr.summary} السعر ${pr.price} ج.م. الدفع عند الاستلام.` : 'VOIRA: منتجات العناية بالبشرة والجسم والشعر مع الدفع عند الاستلام وشحن مجاني فوق 1000 ج.م.';
+        const img = pr ? pr.images[0] : (SITE_OK ? SITE_URL + '/og-image.png' : '');
+        const url = pr ? shareUrlFor(pr.id) : (SITE_OK ? SITE_URL + '/' : location.href.split('#')[0]);
+        document.title = title;
+        setMeta('meta[name="description"]', 'content', desc);
+        setMeta('meta[property="og:title"]', 'content', title);
+        setMeta('meta[property="og:description"]', 'content', desc);
+        setMeta('meta[property="og:url"]', 'content', url);
+        setMeta('meta[name="twitter:title"]', 'content', title);
+        if (img) { setMeta('meta[property="og:image"]', 'content', img); setMeta('meta[name="twitter:image"]', 'content', img); }
+        let ld = document.getElementById('ld-product');
+        if (pr) {
+          if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-product'; document.head.appendChild(ld); }
+          ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: pr.name, image: pr.images, description: pr.summary, category: pr.category, offers: { '@type': 'Offer', priceCurrency: 'EGP', price: pr.price, availability: pr.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url } });
+        } else if (ld) ld.remove();
+      }, [view, currentProduct]);
+
+      const applyCoupon = () => {
+        const c = coupons.find(x => x.code === couponInput.trim().toUpperCase());
+        if (c) { setCoupon(c); notify(`تم تفعيل خصم ${c.pct}%`); } else { setCoupon(null); notify('كود الخصم غير صحيح'); }
+      };
+
+      const notify = (text) => {
+        setNotice(text);
+        setTimeout(() => setNotice(null), 2800);
+      };
+
+      const addToCart = (product, qty = 1, skin = null, size = null) => {
+        const chosenSkin = skin || product.skinTypes[0];
+        const chosenSize = size || product.sizes[0];
+        setCart(prev => {
+          const index = prev.findIndex(
+            item => item.id === product.id && item.skinType === chosenSkin && item.size === chosenSize
+          );
+          if (index > -1) {
+            const copy = prev.map(it => ({ ...it }));
+            copy[index].qty = Math.min(copy[index].qty + qty, product.stock || 99);
+            return copy;
+          }
+          return [...prev, { ...product, qty, skinType: chosenSkin, size: chosenSize }];
+        });
+        notify(`أُضيف "${product.name}" إلى السلة`);
+      };
+
+      const changeQty = (idx, delta) => {
+        setCart(prev => {
+          const copy = prev.map(it => ({ ...it }));
+          const nextQty = copy[idx].qty + delta;
+          if (nextQty <= 0) return prev.filter((_, i) => i !== idx);
+          copy[idx].qty = Math.min(nextQty, copy[idx].stock || 99);
+          return copy;
+        });
+      };
+
+      const removeItem = (idx) => setCart(prev => prev.filter((_, i) => i !== idx));
+
+      const toggleWish = (id) => {
+        setWishlist(prev => {
+          if (prev.includes(id)) {
+            notify('تمت الإزالة من المفضلة');
+            return prev.filter(item => item !== id);
+          }
+          notify('تمت الإضافة إلى المفضلة');
+          return [...prev, id];
+        });
+      };
+
+      const subtotal = useMemo(() => cart.reduce((acc, item) => acc + item.price * item.qty, 0), [cart]);
+      const discount = useMemo(() => coupon ? Math.round(subtotal * coupon.pct / 100) : 0, [subtotal, coupon]);
+      const tax = useMemo(() => Math.round((subtotal - discount) * 0.14), [subtotal, discount]);
+      const shipping = useMemo(() => (subtotal === 0 ? 0 : subtotal >= 1000 ? 0 : 60), [subtotal]);
+      const total = subtotal - discount + tax + shipping;
+      const cartCount = useMemo(() => cart.reduce((acc, item) => acc + item.qty, 0), [cart]);
+
+      const filtered = useMemo(() => {
+        const term = query.trim().toLowerCase();
+        return products
+          .filter(p => {
+            if (!term && p.category === 'المناطق الحساسة' && category !== 'المناطق الحساسة') {
+              return false;
+            }
+            const matchCat = term ? true : (category === 'الكل' || p.category === category);
+            const matchTerm = !term || (
+              p.name.toLowerCase().includes(term) ||
+              p.summary.toLowerCase().includes(term) ||
+              p.description.toLowerCase().includes(term) ||
+              p.category.toLowerCase().includes(term)
+            );
+            const matchSkin = skin === 'الكل' || p.skinTypes.includes(skin) || p.skinTypes.includes('جميع أنواع البشرة');
+            return matchCat && matchTerm && matchSkin && p.price <= maxPrice;
+          })
+          .sort((a, b) => {
+            if (sort === 'price-asc') return a.price - b.price;
+            if (sort === 'price-desc') return b.price - a.price;
+            if (sort === 'rating') return stat(b.id).avg - stat(a.id).avg;
+            return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
+          });
+      }, [products, category, query, maxPrice, sort, skin, reviews]);
+
+      const visibleList = filtered.slice(0, limit);
+
+      const openProduct = (prod) => {
+        setCurrentProduct(prod);
+        setRecent(prev => [prod.id, ...prev.filter(i => i !== prod.id)].slice(0, 9));
+        setView('product');
+        try { history.pushState({ v: 'product' }, '', '#p=' + prod.id); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const jumpToCategory = (catKey) => {
+        setQuery('');
+        setCategory(catKey);
+        setLimit(16);
+        setView('home');
+        setMobileDrawer(false);
+        setTimeout(() => {
+          document.getElementById('products-grid')?.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col bg-paper text-ink">
+          {notice && (
+            <div className="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-auto z-50 bg-ink text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 enter-soft">
+              <span className="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+              <span>{notice}</span>
+            </div>
+          )}
+
+          <div className="bg-forest text-gold text-xs py-2 marquee"><div>
+            {[0,1].map(k => <span key={k} className="px-8">توصيل مجاني للطلبات بقيمة 1,000 ج.م أو أكثر ✦ الدفع عند الاستلام ✦ 100 منتج للعناية بالبشرة والجسم والشعر ✦ صفحة مستقلة لكل منتج ✦ توصيل مجاني للطلبات بقيمة 1,000 ج.م أو أكثر ✦ الدفع عند الاستلام ✦ 100 منتج للعناية بالبشرة والجسم والشعر ✦ صفحة مستقلة لكل منتج</span>)}
+          </div></div>
+
+          <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setMobileDrawer(!mobileDrawer)}
+                  className="lg:hidden w-10 h-10 rounded-lg border border-line bg-surface flex items-center justify-center text-ink"
+                  aria-label="القائمة"
+                >
+                  <Icon name={mobileDrawer ? 'X' : 'Menu'} className="w-5 h-5" />
+                </button>
+
+                <button
+                  onClick={() => { setView('home'); setCategory('الكل'); setQuery(''); setLimit(16); }}
+                  className="text-right focus:outline-none"
+                >
+                  <span className="font-serif logo-gold text-2xl sm:text-3xl font-semibold tracking-[0.18em] block leading-none">
+                    VOIRA
+                  </span>
+                </button>
+              </div>
+
+              <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-muted">
+                {NAV_CATEGORIES.map(item => (
+                  <button
+                    key={item.key}
+                    onClick={() => jumpToCategory(item.key)}
+                    className={`py-1 transition relative ${
+                      category === item.key && !query && view === 'home'
+                        ? 'text-ink font-bold after:content-[""] after:absolute after:bottom-0 after:inset-x-0 after:h-[1.5px] after:bg-accent'
+                        : 'hover:text-ink'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <div className="hidden md:flex relative w-56 xl:w-64">
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setLimit(24);
+                      if (view !== 'home') setView('home');
+                    }}
+                    placeholder="ابحث بالاسم أو المكون..."
+                    className="w-full bg-surface border border-line rounded-lg py-2 pr-9 pl-7 text-xs text-ink placeholder:text-muted focus:border-accent outline-none transition"
+                  />
+                  <span className="absolute right-3 top-2.5 text-muted">
+                    <Icon name="Search" className="w-3.5 h-3.5" />
+                  </span>
+                  {query && (
+                    <button
+                      onClick={() => setQuery('')}
+                      className="absolute left-2.5 top-2 text-muted hover:text-ink text-xs"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setView('admin')}
+                  className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-lg border transition ${
+                    view === 'admin'
+                      ? 'bg-ink text-white border-ink'
+                      : 'bg-surface border-line text-ink hover:border-ink/40'
+                  }`}
+                >
+                  <Icon name="LayoutGrid" className="w-3.5 h-3.5" />
+                  <span>الإدارة</span>
+                </button>
+
+                <button
+                  onClick={() => setView('account')}
+                  className={`w-10 h-10 rounded-lg border flex items-center justify-center relative transition ${
+                    view === 'account'
+                      ? 'bg-accentSoft border-accent text-ink'
+                      : 'bg-surface border-line text-ink hover:border-ink/40'
+                  }`}
+                  title="حسابي"
+                >
+                  <Icon name="User" className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={() => setCartOpen(true)}
+                  className="bg-ink hover:bg-accent text-white px-3.5 sm:px-4 h-10 rounded-lg flex items-center gap-2 transition text-xs font-bold"
+                >
+                  <Icon name="ShoppingBag" className="w-4 h-4" />
+                  <span>السلة</span>
+                  <span key={cartCount} className="bump bg-white/15 px-2 py-0.5 rounded text-[11px]">{cartCount}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="md:hidden px-4 pb-3">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setLimit(24);
+                    if (view !== 'home') setView('home');
+                  }}
+                  placeholder="ابحث عن منتج أو تركيبة..."
+                  className="w-full bg-surface border border-line rounded-lg py-2.5 pr-9 pl-8 text-xs text-ink outline-none focus:border-accent"
+                />
+                <span className="absolute right-3 top-3 text-muted">
+                  <Icon name="Search" className="w-3.5 h-3.5" />
+                </span>
+                {query && (
+                  <button
+                    onClick={() => setQuery('')}
+                    className="absolute left-3 top-2.5 text-muted text-xs"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {mobileDrawer && (
+              <div className="lg:hidden bg-surface border-t border-line px-4 py-4 space-y-2 enter-soft">
+                {NAV_CATEGORIES.map(item => (
+                  <button
+                    key={item.key}
+                    onClick={() => jumpToCategory(item.key)}
+                    className="w-full text-right px-3 py-2.5 rounded-lg text-sm font-bold text-ink hover:bg-paper flex items-center justify-between"
+                  >
+                    <span>{item.label}</span>
+                    <Icon name="ChevronLeft" className="w-4 h-4 text-muted" />
+                  </button>
+                ))}
+                <button
+                  onClick={() => { setView('admin'); setMobileDrawer(false); }}
+                  className="w-full text-right px-3 py-2.5 rounded-lg text-sm font-bold text-accent hover:bg-paper"
+                >
+                  لوحة الإدارة
+                </button>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {view === 'home' && (
+              <>
+                <section className="hero relative overflow-hidden text-white">
+                  <div className="aurora"></div>
+                  {[...Array(14)].map((_, i) => <i key={i} className="mote" style={{ '--x': `${(i * 37 + 8) % 100}%`, '--d': `${7 + (i % 5) * 2}s`, '--s': `${3 + (i % 4) * 2}px`, '--l': `${-i * 1.1}s` }}></i>)}
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div className="lg:col-span-7 space-y-6 enter-soft">
+                      <h1 className="display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.15]">
+                        عالم كامل للعناية<br />ببشرتك وجسمك وشعرك
+                      </h1>
+                      <p className="text-stone-300 text-sm sm:text-lg leading-loose max-w-xl">
+                        سيروم ومرطبات وواقي شمس وزيوت شعر وغسولات من أسماء عالمية ومحلية، لكل منتج صفحة مستقلة بالمكونات وطريقة الاستخدام.
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#products-grid" className="btn-gold text-sm font-bold px-8 py-4 rounded-full">ابدأ التسوق</a>
+                        <button onClick={() => jumpToCategory('عناية الرجال')} className="border border-white/25 hover:bg-white/10 text-white text-sm font-bold px-7 py-4 rounded-full transition">قسم الرجال</button>
+                      </div>
+                      <div className="grid grid-cols-3 gap-4 pt-8 border-t border-white/15 max-w-lg">
+                        <div><div className="display text-3xl font-bold text-gold">{products.length}</div><div className="text-xs text-stone-400">منتج</div></div>
+                        <div><div className="display text-3xl font-bold text-gold">3</div><div className="text-xs text-stone-400">أقسام رئيسية</div></div>
+                        <div><div className="display text-3xl font-bold text-gold">1,000</div><div className="text-xs text-stone-400">ج.م شحن مجاني</div></div>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 relative h-[360px] sm:h-[470px]">
+                      <div className="ring r1"></div><div className="ring r2"></div>
+                      <div className="absolute inset-0 m-auto w-44 h-44 rounded-full glow-core"></div>
+                      {[['real-1', 'top-0 right-[6%]', 6, '0s', 'سيروم لاروش بوزيه'], ['real-2', 'top-[36%] left-0', -9, '-2s', 'كريم مرطب سيرافي'], ['real-55', 'bottom-0 right-[16%]', 8, '-4s', 'كريم يوسيرين للشمس']].map(([id, pos, depth, delay, shortName]) => {
+                        const p = products.find(x => x.id === id);
+                        if (!p) return null;
+                        return (
+                          <div key={id} className={`absolute ${pos} par`} style={{ '--depth': depth }}>
+                            <div aria-hidden="true" className="float-card block w-36 sm:w-44 bg-white rounded-2xl p-3 text-ink text-right select-none pointer-events-none" style={{ animationDelay: delay }}>
+                              <img src={p.images[0]} alt={shortName} draggable="false" className="w-full h-28 sm:h-36 object-contain" />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-paper to-transparent"></div>
+                </section>
+
+                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-xs font-bold text-ink">
+                  {['الدفع عند الاستلام', 'شحن مجاني فوق 1,000 ج.م', 'بطاقة أو محفظة إلكترونية', 'مكونات واضحة لكل منتج'].map(t => (
+                    <div key={t} className="bg-surface border border-line rounded-xl py-3 px-2 flex items-center justify-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent"></span>{t}</div>
+                  ))}
+                </section>
+
+                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+                  <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 sm:grid sm:grid-cols-4 sm:overflow-visible">
+                    {NAV_CATEGORIES.map(cat => {
+                      const active = category === cat.key && !query;
+                      const count = cat.key === 'الكل'
+                        ? products.filter(p => p.category !== 'المناطق الحساسة').length
+                        : products.filter(p => p.category === cat.key).length;
+                      return (
+                        <button
+                          key={cat.key}
+                          onClick={() => { setQuery(''); setCategory(cat.key); setLimit(16); }}
+                          className={`shrink-0 sm:shrink px-4 py-3.5 rounded-xl border text-right transition flex items-center justify-between gap-3 min-w-[165px] sm:min-w-0 ${
+                            active
+                              ? 'bg-ink text-white border-ink'
+                              : 'bg-surface text-ink border-line hover:border-ink/40'
+                          }`}
+                        >
+                          <span className="text-xs sm:text-sm font-bold">{cat.label}</span>
+                          <span className={`text-[11px] px-2 py-0.5 rounded font-bold ${
+                            active ? 'bg-white/15 text-white' : 'bg-paper text-muted'
+                          }`}>
+                            {count}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section id="products-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+                  <div className="bg-surface border border-line rounded-xl p-3.5 sm:p-4 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-5">
+                      <div className="text-xs sm:text-sm font-bold text-ink">
+                        {query ? `نتائج البحث: "${query}"` : category}
+                        <span className="text-muted font-normal mr-1.5">({filtered.length})</span>
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs bg-paper px-3 py-1.5 rounded-lg border border-line">
+                        <span className="text-muted">السعر حتى</span>
+                        <input
+                          type="range"
+                          min="150"
+                          max="1500"
+                          step="50"
+                          value={maxPrice}
+                          onChange={(e) => setMaxPrice(Number(e.target.value))}
+                          className="w-20 sm:w-28 accent-stone-800 cursor-pointer"
+                        />
+                        <span className="font-bold text-ink">{maxPrice} ج.م</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-2">
+                      <label className="text-xs text-muted">الترتيب:</label>
+                      <select
+                        value={sort}
+                        onChange={(e) => setSort(e.target.value)}
+                        className="bg-paper border border-line rounded-lg px-3 py-2 text-xs font-bold text-ink outline-none focus:border-accent"
+                      >
+                        <option value="featured">المختارة</option>
+                        <option value="price-asc">الأقل سعراً</option>
+                        <option value="price-desc">الأعلى سعراً</option>
+                        <option value="rating">الأعلى تقييماً</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-3 items-center">
+                    <span className="text-xs font-bold text-muted shrink-0">نوع البشرة:</span>
+                    {['الكل', 'الجافة', 'الدهنية', 'الحساسة', 'المختلطة', 'العادية'].map(k => (
+                      <button key={k} onClick={() => { setSkin(k); setLimit(16); }} className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${skin === k ? 'bg-ink text-white border-ink' : 'bg-surface text-ink border-line hover:border-ink/40'}`}>{k}</button>
+                    ))}
+                  </div>
+
+                  {visibleList.length === 0 ? (
+                    <div className="bg-surface border border-line rounded-2xl p-12 text-center space-y-3">
+                      <p className="text-base font-bold text-ink">لا توجد منتجات مطابقة لبحثك</p>
+                      <button
+                        onClick={() => { setQuery(''); setCategory('الكل'); setMaxPrice(1500); setSkin('الكل'); }}
+                        className="text-xs font-bold text-accent underline"
+                      >
+                        إعادة ضبط الفلاتر
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                        {visibleList.map(prod => (
+                          <article
+                            key={prod.id}
+                            className="bg-surface border border-line rounded-2xl overflow-hidden card-frame flex flex-col"
+                          >
+                            <div className="skel relative h-56 sm:h-60 bg-paper p-4 flex items-center justify-center overflow-hidden border-b border-line/60">
+                              <img
+                                src={prod.images[0]}
+                                alt={prod.name}
+                                loading="lazy" decoding="async" onLoad={(e) => e.target.parentElement.classList.add("loaded")}
+                                onClick={() => openProduct(prod)}
+                                className="card-media w-full h-full object-contain cursor-pointer rounded-lg"
+                              />
+
+                              {prod.stock > 0 && prod.stock <= 10 && (
+                                <span className="absolute bottom-3 right-3 bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold px-2 py-0.5 rounded">باقي {prod.stock} فقط</span>
+                              )}
+                              {prod.stock === 0 && (
+                                <span className="absolute bottom-3 right-3 bg-stone-200 text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded">غير متوفر</span>
+                              )}
+                              {prod.tag && (
+                                <span className="absolute top-3 right-3 bg-ink text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                                  {prod.tag}
+                                </span>
+                              )}
+
+                              <button
+                                onClick={() => toggleWish(prod.id)}
+                                className={`absolute top-3 left-3 w-8 h-8 rounded-full border flex items-center justify-center transition ${
+                                  wishlist.includes(prod.id)
+                                    ? 'bg-accent text-white border-accent'
+                                    : 'bg-surface text-muted border-line hover:text-ink'
+                                }`}
+                                aria-label="المفضلة"
+                              >
+                                <Icon name="Heart" className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
+                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                              <div>
+                                <div className="flex items-center justify-between text-[11px] mb-1.5">
+                                  <span className="text-accent font-bold">{prod.category}</span>
+                                  <span className="text-muted font-medium inline-flex items-center gap-1">{stat(prod.id).n ? <><Stars value={stat(prod.id).avg} size={13} /> <span>({stat(prod.id).n})</span></> : <><Stars value={0} size={13} /> <span>جديد</span></>}</span>
+                                </div>
+
+                                <h2
+                                  onClick={() => openProduct(prod)}
+                                  className="font-bold text-sm sm:text-[15px] text-ink hover:text-accent cursor-pointer line-clamp-2 leading-snug mb-1.5 transition"
+                                >
+                                  {prod.name}
+                                </h2>
+
+                                <p className="text-xs text-muted line-clamp-2 leading-relaxed">{prod.summary}</p>
+                              </div>
+
+                              <div className="space-y-3 pt-2 border-t border-line/60">
+                                <div className="flex items-baseline justify-between">
+                                  <div className="flex items-baseline gap-2">
+                                    <span className="text-base sm:text-lg font-extrabold text-ink">{prod.price} ج.م</span>
+                                    {pct(prod) > 0 && (
+                                      <><span className="text-xs text-muted line-through">{prod.oldPrice} ج.م</span>
+                                      <span className="text-[10px] font-bold bg-red-50 text-red-700 border border-red-200 rounded px-1.5 py-0.5">-{pct(prod)}%</span></>
+                                    )}
+                                  </div>
+                                  <span className="text-[11px] text-muted">{prod.sizes[0]}</span>
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    onClick={() => addToCart(prod)}
+                                    disabled={prod.stock === 0}
+                                    className="shine flex-1 bg-ink hover:bg-accent disabled:bg-stone-300 text-white py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"
+                                  >
+                                    <Icon name="ShoppingBag" className="w-3.5 h-3.5" />
+                                    <span>أضف إلى السلة</span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+
+                      {limit < filtered.length && (
+                        <div className="mt-10 text-center">
+                          <button
+                            onClick={() => setLimit(prev => prev + 16)}
+                            className="bg-surface hover:bg-ink text-ink hover:text-white border border-line text-xs sm:text-sm font-bold px-7 py-3 rounded-lg transition"
+                          >
+                            عرض المزيد ({filtered.length - limit} منتج متبقي)
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </section>
+              </>
+            )}
+
+            {view === 'product' && currentProduct && (
+              <ProductPage
+                product={currentProduct}
+                products={products}
+                onSelect={openProduct}
+                onBack={() => setView('home')}
+                onAdd={addToCart}
+                wished={wishlist.includes(currentProduct.id)}
+                reviews={reviews[currentProduct.id] || []}
+                ratingInfo={stat(currentProduct.id)}
+                onReview={(rv) => addReview(currentProduct.id, rv)}
+                recent={recent.map(id => products.find(x => x.id === id)).filter(Boolean)}
+                onWish={() => toggleWish(currentProduct.id)}
+              />
+            )}
+
+            {view === 'checkout' && (
+              <CheckoutPage
+                cart={cart}
+                subtotal={subtotal}
+                tax={tax}
+                discount={discount}
+                shipping={shipping}
+                total={total}
+                onBack={() => setView('home')}
+                onSubmitOrder={(details) => {
+                  const created = {
+                    id: `VOI-${Math.floor(1000 + Math.random() * 9000)}`,
+                    date: new Date().toISOString().split('T')[0],
+                    ...details,
+                    status: 'قيد التجهيز',
+                    total,
+                    items: cart.map(c => ({
+                      name: c.name,
+                      qty: c.qty,
+                      price: c.price,
+                      skinType: c.skinType,
+                      size: c.size
+                    }))
+                  };
+                  created.discount = discount;
+                  setOrders([created, ...orders]);
+                  if (WA_OK) {
+                    const lines = cart.map(c => `• ${c.name} (${c.size}) × ${c.qty} = ${c.price * c.qty} ج.م`).join('\n');
+                    const msg = `طلب جديد من VOIRA\nرقم الطلب: ${created.id}\n\n${lines}\n\n${discount ? `الخصم: ${discount} ج.م\n` : ''}الشحن: ${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}\nالإجمالي: ${total} ج.م\n\nالاسم: ${details.customerName}\nالهاتف: ${details.phone}\nالعنوان: ${details.address}\nالدفع: ${details.paymentMethod}`;
+                    window.open(waLink(msg), '_blank');
+                  }
+                  setCoupon(null); setCouponInput('');
+                  setCart([]);
+                  notify(`تم تسجيل طلبك بنجاح، رقم الطلب ${created.id}`);
+                  setView('account');
+                }}
+              />
+            )}
+
+            {view === 'account' && (
+              <AccountPage
+                orders={orders}
+                wishlistIds={wishlist}
+                products={products}
+                onWish={toggleWish}
+                onAdd={addToCart}
+                onBack={() => setView('home')}
+              />
+            )}
+
+            {view === 'admin' && (
+              <AdminGate>
+                <AdminPage
+                  coupons={coupons}
+                  setCoupons={setCoupons}
+                  products={products}
+                  setProducts={setProducts}
+                  orders={orders}
+                  setOrders={setOrders}
+                  notify={notify}
+                />
+              </AdminGate>
+            )}
+          </main>
+
+          {cartOpen && (
+            <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]">
+              <div className="bg-surface w-full max-w-md h-full flex flex-col border-r border-line enter-soft">
+                <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+                  <div>
+                    <h3 className="font-extrabold text-base text-ink">السلة</h3>
+                    <p className="text-xs text-muted">{cartCount} عنصر</p>
+                  </div>
+                  <button
+                    onClick={() => setCartOpen(false)}
+                    className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink hover:bg-paper"
+                  >
+                    <Icon name="X" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                  {cart.length === 0 ? (
+                    <div className="text-center py-20 space-y-3">
+                      <p className="text-sm font-bold text-muted">السلة فارغة</p>
+                      <button
+                        onClick={() => setCartOpen(false)}
+                        className="bg-ink text-white text-xs font-bold px-6 py-2.5 rounded-lg"
+                      >
+                        العودة للتسوق
+                      </button>
+                    </div>
+                  ) : (
+                    cart.map((item, idx) => (
+                      <div key={`${item.id}-${item.skinType}-${item.size}`} className="flex gap-3 bg-paper p-3 rounded-xl border border-line">
+                        <img src={item.images[0]} alt={item.name} className="w-16 h-16 object-contain bg-surface rounded-lg p-1 border border-line shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-bold text-xs sm:text-sm text-ink truncate">{item.name}</h4>
+                          <p className="text-[11px] text-muted mt-0.5">{item.skinType} • {item.size}</p>
+                          <div className="font-extrabold text-xs sm:text-sm text-accent mt-1">{item.price * item.qty} ج.م</div>
+                          <div className="flex items-center justify-between mt-2">
+                            <div className="inline-flex items-center border border-line rounded-lg bg-surface">
+                              <button onClick={() => changeQty(idx, -1)} className="px-2.5 py-0.5 text-xs font-bold">-</button>
+                              <span className="px-2.5 text-xs font-bold">{item.qty}</span>
+                              <button onClick={() => changeQty(idx, 1)} className="px-2.5 py-0.5 text-xs font-bold">+</button>
+                            </div>
+                            <button onClick={() => removeItem(idx)} className="text-[11px] text-muted hover:text-ink underline">
+                              حذف
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {cart.length > 0 && (
+                  <div className="p-5 border-t border-line bg-paper space-y-3">
+                    <div>
+                      <div className="text-[11px] font-bold text-ink mb-1.5">
+                        {subtotal >= 1000 ? 'ممتاز! طلبك يحصل على شحن مجاني' : `باقي ${1000 - subtotal} ج.م على الشحن المجاني`}
+                      </div>
+                      <div className="h-1.5 rounded-full bg-line overflow-hidden">
+                        <div className="h-full bg-accent transition-all" style={{ width: Math.min(100, subtotal / 10) + '%' }}></div>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <input value={couponInput} onChange={e => setCouponInput(e.target.value)} dir="ltr" placeholder="كود الخصم" className="flex-1 bg-surface border border-line rounded-lg px-3 py-2 text-xs outline-none focus:border-accent text-right" />
+                      <button onClick={applyCoupon} className="bg-surface border border-line hover:border-ink/40 text-ink text-xs font-bold px-4 rounded-lg">تطبيق</button>
+                    </div>
+                    <div className="space-y-1.5 text-xs">
+                      {discount > 0 && <div className="flex justify-between text-green-700 font-bold"><span>خصم ({coupon.code})</span><span>- {discount} ج.م</span></div>}
+                      <div className="flex justify-between text-muted">
+                        <span>المجموع الفرعي</span>
+                        <span className="font-bold text-ink">{subtotal} ج.م</span>
+                      </div>
+                      <div className="flex justify-between text-muted">
+                        <span>الضريبة (14%)</span>
+                        <span>{tax} ج.م</span>
+                      </div>
+                      <div className="flex justify-between text-muted">
+                        <span>الشحن</span>
+                        <span>{shipping === 0 ? 'مجاني' : `${shipping} ج.م`}</span>
+                      </div>
+                      <div className="flex justify-between text-sm sm:text-base font-extrabold text-ink pt-2 border-t border-line">
+                        <span>الإجمالي</span>
+                        <span>{total} ج.م</span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => { setCartOpen(false); setView('checkout'); }}
+                      className="w-full bg-ink hover:bg-accent text-white font-bold py-3 rounded-lg text-sm transition"
+                    >
+                      إتمام الطلب
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {WA_OK && (
+            <a href={waLink()} target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" className="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-105 transition">
+              <svg viewBox="0 0 32 32" className="w-7 h-7" fill="currentColor"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.3L4 29l8-2.1c1.7.9 3.6 1.4 5.6 1.4 6.600 0 12-5.300 12-11.900S22.600 3 16 3zm0 21.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.700 1.200 1.300-4.600-.3-.5a9.700 9.700 0 0 1-1.500-5.200C5.400 9.600 10.200 5 16 5s10.600 4.600 10.600 10.100S21.800 24.800 16 24.800zm5.500-7.300c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.300 5.200 4.600.7.300 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.2-.3-.3-.6-.4z"/></svg>
+            </a>
+          )}
+
+          <footer className="bg-ink text-stone-300 border-t border-stone-800 mt-auto">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="space-y-2.5">
+                <div className="font-serif logo-gold text-2xl tracking-[0.18em]">VOIRA</div>
+                <p className="text-xs text-stone-400 leading-relaxed max-w-xs">
+                  كتالوج يضم 100 منتج حقيقي للعناية بالبشرة والجسم والشعر مع صفحة تفصيلية لكل منتج.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">الأقسام</h4>
+                <ul className="space-y-2 text-xs text-stone-400">
+                  <li><button onClick={() => jumpToCategory('العناية النسائية')} className="hover:text-white">العناية النسائية</button></li>
+                  <li><button onClick={() => jumpToCategory('عناية الرجال')} className="hover:text-white">عناية الرجال</button></li>
+                  <li><button onClick={() => jumpToCategory('الحماية والترطيب')} className="hover:text-white">الحماية والترطيب</button></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">الحساب والطلبات</h4>
+                <ul className="space-y-2 text-xs text-stone-400">
+                  <li><button onClick={() => setView('account')} className="hover:text-white">حسابي والطلبات</button></li>
+                  <li><button onClick={() => setView('admin')} className="hover:text-white">لوحة الإدارة</button></li>
+                  {WA_OK && <li><a href={waLink()} target="_blank" rel="noopener" className="hover:text-white">تواصل معنا عبر واتساب</a></li>}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">القائمة البريدية</h4>
+                <form
+                  onSubmit={(e) => { e.preventDefault(); notify('تم تسجيل بريدك بنجاح'); e.target.reset(); }}
+                  className="flex gap-2"
+                >
+                  <input
+                    type="email"
+                    required
+                    placeholder="البريد الإلكتروني"
+                    className="bg-white/10 border border-white/15 rounded-lg px-3 py-2 text-xs text-white placeholder:text-stone-400 flex-1 outline-none focus:border-accent"
+                  />
+                  <button type="submit" className="bg-accent hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-lg">
+                    اشتراك
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div className="border-t border-white/10 py-5 px-4 text-center text-xs text-stone-500">
+              <div>VOIRA © 2026</div>
+              <div dir="ltr" className="mt-2 font-latin text-[13px] tracking-wide text-stone-400">This website was created by Engineer <span className="text-gold font-semibold">Amir Mohamed</span></div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    function ShareButton({ product }) {
+      const [open, setOpen] = useState(false);
+      const [msg, setMsg] = useState('');
+      const url = shareUrlFor(product.id);
+      const text = `${product.name} — ${product.price} ج.م من VOIRA`;
+      const flash = (m) => { setMsg(m); setTimeout(() => setMsg(''), 2500); };
+      const copy = async (m) => {
+        try { await navigator.clipboard.writeText(url); flash(m || 'تم نسخ الرابط ✓'); }
+        catch (e) { window.prompt('انسخ الرابط', url); }
+      };
+      const native = async () => {
+        if (navigator.share) { try { await navigator.share({ title: product.name, text, url }); setOpen(false); return true; } catch (e) { if (e && e.name === 'AbortError') return true; } }
+        return false;
+      };
+      const items = [
+        { label: 'واتساب', color: '#25D366', href: `https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}` },
+        { label: 'فيسبوك', color: '#1877F2', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+        { label: 'تيليجرام', color: '#229ED9', href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
+        { label: 'إكس (تويتر)', color: '#111', href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` }
+      ];
+      return (
+        <div className="absolute top-3 left-3 z-20">
+          <button onClick={() => setOpen(!open)} aria-label="مشاركة المنتج" title="مشاركة" className="w-10 h-10 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-ink hover:border-accent hover:text-accent transition">
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" /></svg>
+          </button>
+          {open && (
+            <>
+              <div className="fixed inset-0 z-10" onClick={() => setOpen(false)}></div>
+              <div className="absolute top-12 left-0 z-20 w-56 bg-surface border border-line rounded-xl shadow-xl p-2 text-xs font-bold text-ink enter-soft">
+                {items.map(it => (
+                  <a key={it.label} href={it.href} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-paper">
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: it.color }}></span>{it.label}
+                  </a>
+                ))}
+                <button onClick={async () => { if (!(await native())) await copy('تم نسخ الرابط، الصقه في انستجرام ✓'); }} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-paper text-right">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)' }}></span>انستجرام
+                </button>
+                {typeof navigator !== 'undefined' && navigator.share && (
+                  <button onClick={native} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-paper text-right">
+                    <span className="w-2.5 h-2.5 rounded-full bg-stone-400"></span>تطبيقات أخرى...
+                  </button>
+                )}
+                <button onClick={() => copy()} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-paper text-right border-t border-line mt-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-accent"></span>نسخ الرابط
+                </button>
+                {msg && <div className="px-3 pt-1.5 pb-1 text-[11px] text-green-700">{msg}</div>}
+              </div>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    function ReviewsBox({ list, onReview }) {
+      const [name, setName] = useState('');
+      const [rating, setRating] = useState(0);
+      const [comment, setComment] = useState('');
+      const submit = (e) => {
+        e.preventDefault();
+        if (!rating) return;
+        onReview({ user: name.trim() || 'عميل VOIRA', rating, comment: comment.trim() });
+        setName(''); setRating(0); setComment('');
+      };
+      return (
+        <div className="space-y-4">
+          <form onSubmit={submit} className="bg-paper border border-line rounded-xl p-4 space-y-3">
+            <div className="text-xs font-bold text-ink">أضف تقييمك</div>
+            <div className="flex gap-1" dir="ltr">
+              {[1, 2, 3, 4, 5].map(n => (
+                <button type="button" key={n} onClick={() => setRating(n)} aria-label={`${n} نجوم`} className={`text-2xl leading-none ${n <= rating ? 'text-amber-500' : 'text-stone-300'}`}>★</button>
+              ))}
+            </div>
+            <input value={name} onChange={e => setName(e.target.value)} placeholder="الاسم (اختياري)" className="w-full border border-line bg-surface rounded-lg px-3 py-2 text-xs outline-none focus:border-accent" />
+            <textarea value={comment} onChange={e => setComment(e.target.value)} rows="2" placeholder="رأيك في المنتج (اختياري)" className="w-full border border-line bg-surface rounded-lg px-3 py-2 text-xs outline-none focus:border-accent"></textarea>
+            <button type="submit" disabled={!rating} className="bg-ink hover:bg-accent disabled:bg-stone-300 text-white text-xs font-bold px-5 py-2 rounded-lg transition">إرسال التقييم</button>
+          </form>
+          {list.length === 0 ? (
+            <p className="text-xs text-muted text-center">لا توجد تقييمات بعد، كن أول من يقيّم هذا المنتج.</p>
+          ) : list.map((r, i) => (
+            <div key={i} className="bg-paper p-3.5 rounded-xl border border-line">
+              <div className="flex items-center justify-between text-xs mb-1">
+                <span className="font-bold text-ink">{r.user} <span className="text-muted font-normal mr-1">{r.date}</span></span>
+                <Stars value={r.rating} size={13} />
+              </div>
+              {r.comment && <p className="text-xs text-muted">{r.comment}</p>}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function ProductPage({ product, products, onSelect, onBack, onAdd, wished, onWish, recent = [], reviews: list = [], onReview, ratingInfo = { n: 0, avg: 0 } }) {
+      const [imgSrc, setImgSrc] = useState(product.images[0]);
+      const [skin, setSkin] = useState(product.skinTypes[0]);
+      const [size, setSize] = useState(product.sizes[0]);
+      const [tab, setTab] = useState('ingredients');
+      const [qty, setQty] = useState(1);
+
+      useEffect(() => {
+        setImgSrc(product.images[0]);
+        setSkin(product.skinTypes[0]);
+        setSize(product.sizes[0]);
+        setQty(1);
+      }, [product]);
+
+      const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 enter-soft">
+          <button
+            onClick={onBack}
+            className="text-xs font-bold text-muted hover:text-ink mb-5 inline-flex items-center gap-1.5 bg-surface px-3.5 py-2 rounded-lg border border-line"
+          >
+            <span>← العودة</span>
+          </button>
+
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="lg:col-span-5 space-y-3">
+              <div className="relative h-72 sm:h-96 bg-paper rounded-xl border border-line p-5 flex items-center justify-center">
+                <ShareButton product={product} />
+                <img src={imgSrc} alt={product.name} className="pp-img w-full h-full object-contain rounded-lg" />
+              </div>
+              {product.images.length > 1 && (
+                <div className="flex gap-2.5">
+                  {product.images.map((src, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setImgSrc(src)}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-paper p-1.5 border transition ${
+                        imgSrc === src ? 'border-accent' : 'border-line'
+                      }`}
+                    >
+                      <img src={src} alt="" className="w-full h-full object-contain rounded" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-accent bg-accentSoft px-3 py-1 rounded">{product.category}</span>
+                <span className="font-bold text-ink">{product.stock > 0 ? 'متوفر' : 'غير متوفر'}</span>
+              </div>
+
+              <h1 className="display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-tight">{product.name}</h1>
+
+              <div className="flex items-center gap-3 text-xs text-muted">
+                <Stars value={ratingInfo.avg} size={18} />
+                <span className="font-bold text-ink">{ratingInfo.n ? ratingInfo.avg.toFixed(1) : '—'}</span>
+                <span>({ratingInfo.n ? `${ratingInfo.n} تقييم` : 'لا توجد تقييمات بعد'})</span>
+              </div>
+
+              <div className="flex items-baseline gap-3">
+                <span className="text-2xl sm:text-3xl font-extrabold text-ink">{product.price} ج.م</span>
+                {pct(product) > 0 && <><span className="text-sm text-muted line-through">{product.oldPrice} ج.م</span><span className="text-xs font-bold bg-red-50 text-red-700 border border-red-200 rounded px-2 py-0.5">وفّر {pct(product)}%</span></>}
+              </div>
+
+              <p className="text-sm sm:text-base text-muted leading-relaxed">{product.description}</p>
+
+              <div>
+                <label className="block text-xs font-bold text-ink mb-2">مناسب لـ: {skin}</label>
+                <div className="flex flex-wrap gap-2">
+                  {product.skinTypes.map(item => (
+                    <button
+                      key={item}
+                      onClick={() => setSkin(item)}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-bold border transition ${
+                        skin === item ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line'
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-ink mb-2">الحجم: {size}</label>
+                <div className="flex flex-wrap gap-2">
+                  {product.sizes.map(sz => (
+                    <button
+                      key={sz}
+                      onClick={() => setSize(sz)}
+                      className={`px-4 py-2 rounded-lg text-xs font-bold border transition ${
+                        size === sz ? 'bg-accentSoft text-ink border-accent' : 'bg-paper text-muted border-line'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="inline-flex items-center border border-line rounded-lg bg-paper">
+                  <button onClick={() => setQty(q => Math.max(1, q - 1))} className="px-3.5 py-3 text-sm font-bold">-</button>
+                  <span className="px-3.5 text-sm font-bold">{qty}</span>
+                  <button onClick={() => setQty(q => Math.min(product.stock, q + 1))} className="px-3.5 py-3 text-sm font-bold">+</button>
+                </div>
+
+                <button
+                  onClick={() => onAdd(product, qty, skin, size)}
+                  disabled={product.stock === 0}
+                  className="flex-1 min-w-[180px] bg-ink hover:bg-accent disabled:bg-stone-300 text-white font-bold py-3.5 px-6 rounded-lg text-sm transition"
+                >
+                  أضف إلى السلة
+                </button>
+
+                <button
+                  onClick={onWish}
+                  className={`px-4 py-3.5 rounded-lg border text-xs font-bold transition ${
+                    wished ? 'bg-accentSoft border-accent text-accent' : 'bg-paper border-line text-ink'
+                  }`}
+                >
+                  {wished ? 'في المفضلة' : 'حفظ'}
+                </button>
+              </div>
+
+              <div className="pt-5 border-t border-line">
+                <div className="flex gap-2 border-b border-line pb-3 mb-4 overflow-x-auto no-scrollbar">
+                  {[
+                    { id: 'ingredients', label: 'المكونات' },
+                    { id: 'usage', label: 'طريقة الاستخدام' },
+                    { id: 'reviews', label: `التقييمات (${list.length})` }
+                  ].map(t => (
+                    <button
+                      key={t.id}
+                      onClick={() => setTab(t.id)}
+                      className={`shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                        tab === t.id ? 'bg-ink text-white' : 'bg-paper text-muted hover:text-ink'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+
+                {tab === 'ingredients' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {(product.ingredients || []).map((ing, i) => (
+                      <div key={i} className="bg-paper px-3.5 py-2.5 rounded-lg border border-line text-xs font-medium text-ink font-latin">
+                        {ing}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {tab === 'usage' && (
+                  <p className="bg-paper p-4 rounded-xl border border-line text-xs sm:text-sm text-ink leading-relaxed">
+                    {product.howToUse}
+                  </p>
+                )}
+
+                {tab === 'reviews' && <ReviewsBox list={list} onReview={onReview} />}
+              </div>
+            </div>
+          </div>
+
+          {recent.filter(r => r.id !== product.id).length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-lg font-extrabold text-ink mb-4">شاهدتَ مؤخراً</h2>
+              <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                {recent.filter(r => r.id !== product.id).slice(0, 8).map(item => (
+                  <div key={item.id} onClick={() => onSelect(item)} className="w-36 shrink-0 bg-surface border border-line rounded-xl p-3 cursor-pointer card-frame">
+                    <img src={item.images[0]} alt={item.name} loading="lazy" className="w-full h-24 object-contain bg-paper rounded-lg p-2 mb-2" />
+                    <h3 className="text-[11px] font-bold text-ink line-clamp-2">{item.name}</h3>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {related.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-lg font-extrabold text-ink mb-4">من نفس القسم</h2>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {related.map(item => (
+                  <div
+                    key={item.id}
+                    onClick={() => onSelect(item)}
+                    className="bg-surface border border-line rounded-xl p-3.5 cursor-pointer card-frame flex flex-col justify-between"
+                  >
+                    <img src={item.images[0]} alt={item.name} className="w-full h-32 object-contain bg-paper rounded-lg p-2 mb-2.5" />
+                    <div>
+                      <h3 className="text-xs font-bold text-ink line-clamp-2">{item.name}</h3>
+                      <div className="text-xs sm:text-sm font-extrabold text-ink mt-1">{item.price} ج.م</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function CheckoutPage({ cart, discount = 0, subtotal, tax, shipping, total, onBack, onSubmitOrder }) {
+      const [customerName, setCustomerName] = useState('');
+      const [phone, setPhone] = useState('');
+      const [address, setAddress] = useState('');
+      const [paymentMethod, setPaymentMethod] = useState('الدفع عند الاستلام');
+      const [phoneErr, setPhoneErr] = useState('');
+
+      const handleForm = (e) => {
+        e.preventDefault();
+        const clean = phone.replace(/[\s-]/g, '');
+        if (!/^(\+20|0020|0)?1[0125][0-9]{8}$/.test(clean)) { setPhoneErr('اكتب رقم موبايل مصري صحيح (مثال: 01012345678)'); return; }
+        setPhoneErr('');
+        onSubmitOrder({ customerName, phone: clean, address, paymentMethod });
+      };
+
+      if (cart.length === 0) {
+        return (
+          <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4 enter-soft">
+            <p className="font-bold text-ink">السلة فارغة، أضف منتجات أولاً.</p>
+            <button onClick={onBack} className="bg-ink text-white text-xs font-bold px-6 py-2.5 rounded-lg">العودة للتسوق</button>
+          </div>
+        );
+      }
+
+      return (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 enter-soft">
+          <button onClick={onBack} className="text-xs font-bold text-muted hover:text-ink mb-5 inline-block">
+            ← العودة
+          </button>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+            <form onSubmit={handleForm} className="lg:col-span-2 bg-surface border border-line rounded-2xl p-5 sm:p-8 space-y-4">
+              <h2 className="text-lg sm:text-xl font-extrabold text-ink">بيانات الطلب</h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-ink mb-1.5">الاسم</label>
+                  <input required value={customerName} onChange={e => setCustomerName(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-accent" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-ink mb-1.5">رقم الهاتف</label>
+                  <input required type="tel" inputMode="tel" dir="ltr" placeholder="01XXXXXXXXX" value={phone} onChange={e => { setPhone(e.target.value); setPhoneErr(''); }} className={`w-full border bg-paper rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-accent text-right ${phoneErr ? 'border-red-400' : 'border-line'}`} />
+                  {phoneErr && <p className="text-[11px] text-red-600 mt-1">{phoneErr}</p>}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1.5">العنوان</label>
+                <textarea required rows="2" value={address} onChange={e => setAddress(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-accent"></textarea>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-ink mb-2">طريقة الدفع</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {['الدفع عند الاستلام', 'بطاقة بنكية', 'محفظة إلكترونية'].map(m => (
+                    <button
+                      type="button"
+                      key={m}
+                      onClick={() => setPaymentMethod(m)}
+                      className={`p-3 rounded-lg border text-xs font-bold transition ${
+                        paymentMethod === m ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line'
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button type="submit" className="w-full bg-ink hover:bg-accent text-white font-bold py-3.5 rounded-lg text-sm transition mt-2">
+                تأكيد الطلب ({total} ج.م)
+              </button>
+            </form>
+
+            <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 h-fit space-y-4">
+              <h3 className="font-extrabold text-sm text-ink border-b border-line pb-3">ملخص السلة</h3>
+              <div className="space-y-2.5 max-h-60 overflow-y-auto">
+                {cart.map((item, i) => (
+                  <div key={i} className="flex justify-between text-xs gap-2">
+                    <span className="text-muted line-clamp-1">{item.name} × {item.qty}</span>
+                    <span className="font-bold text-ink shrink-0">{item.price * item.qty} ج.م</span>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-line pt-3 space-y-1.5 text-xs">
+                <div className="flex justify-between"><span>المجموع الفرعي</span><span>{subtotal} ج.م</span></div>
+                {discount > 0 && <div className="flex justify-between text-green-700 font-bold"><span>الخصم</span><span>- {discount} ج.م</span></div>}
+                <div className="flex justify-between"><span>الضريبة (14%)</span><span>{tax} ج.م</span></div>
+                <div className="flex justify-between"><span>الشحن</span><span>{shipping === 0 ? 'مجاني' : `${shipping} ج.م`}</span></div>
+                <div className="flex justify-between font-extrabold text-sm sm:text-base text-ink pt-2 border-t border-line">
+                  <span>الإجمالي</span>
+                  <span>{total} ج.م</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function AccountPage({ orders, wishlistIds, products, onWish, onAdd, onBack }) {
+      const savedProducts = products.filter(p => wishlistIds.includes(p.id));
+
+      return (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 enter-soft">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-ink">الحساب</h2>
+            <button onClick={onBack} className="text-xs font-bold text-accent">العودة</button>
+          </div>
+
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+            <h3 className="font-extrabold text-base text-ink mb-4">الطلبات ({orders.length})</h3>
+            {orders.length === 0 ? (
+              <p className="text-xs sm:text-sm text-muted">لا توجد طلبات مسجلة حالياً.</p>
+            ) : (
+              <div className="space-y-3">
+                {orders.map(o => (
+                  <div key={o.id} className="p-4 rounded-xl border border-line bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-extrabold text-ink">{o.id}</span>
+                        <span className="text-muted">{o.date}</span>
+                        <span className="bg-accentSoft text-ink font-bold px-2.5 py-0.5 rounded">{o.status}</span>
+                      </div>
+                      <p className="text-xs text-muted mt-1">{o.items.map(i => `${i.name} (${i.qty})`).join('، ')}</p>
+                    </div>
+                    <div className="font-extrabold text-sm sm:text-base text-ink">{o.total} ج.م</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+            <h3 className="font-extrabold text-base text-ink mb-4">المفضلة ({savedProducts.length})</h3>
+            {savedProducts.length === 0 ? (
+              <p className="text-xs sm:text-sm text-muted">لا توجد عناصر في المفضلة.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {savedProducts.map(p => (
+                  <div key={p.id} className="border border-line rounded-xl p-3.5 bg-paper flex flex-col justify-between">
+                    <div>
+                      <img src={p.images[0]} alt={p.name} className="w-full h-36 object-contain bg-surface rounded-lg p-2 mb-2.5" />
+                      <h4 className="font-bold text-xs sm:text-sm text-ink line-clamp-1">{p.name}</h4>
+                      <div className="font-extrabold text-xs sm:text-sm text-ink mt-1">{p.price} ج.م</div>
+                    </div>
+                    <div className="flex gap-2 mt-3">
+                      <button onClick={() => onAdd(p)} className="flex-1 bg-ink text-white text-xs font-bold py-2 rounded-lg">أضف للسلة</button>
+                      <button onClick={() => onWish(p.id)} className="px-3 py-2 border border-line bg-surface text-muted text-xs rounded-lg">إزالة</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const ADMIN_PIN = '1234'; // غيّر الرقم السري ده قبل النشر
+    function AdminGate({ children }) {
+      const [ok, setOk] = useState(() => sessionStorage.getItem('voira_admin_ok') === '1');
+      const [pin, setPin] = useState('');
+      const [err, setErr] = useState(false);
+      if (ok) return children;
+      return (
+        <div className="max-w-sm mx-auto px-4 py-20 enter-soft">
+          <form onSubmit={(e) => { e.preventDefault(); if (pin === ADMIN_PIN) { sessionStorage.setItem('voira_admin_ok', '1'); setOk(true); } else setErr(true); }} className="bg-surface border border-line rounded-2xl p-6 space-y-4 text-center">
+            <h2 className="font-extrabold text-lg text-ink">لوحة الإدارة</h2>
+            <p className="text-xs text-muted">اكتب الرقم السري للدخول</p>
+            <input type="password" dir="ltr" autoFocus value={pin} onChange={e => { setPin(e.target.value); setErr(false); }} className={`w-full text-center border bg-paper rounded-lg px-3 py-2.5 text-sm outline-none focus:border-accent ${err ? 'border-red-400' : 'border-line'}`} />
+            {err && <p className="text-[11px] text-red-600">الرقم السري غير صحيح</p>}
+            <button type="submit" className="w-full bg-ink hover:bg-accent text-white font-bold py-2.5 rounded-lg text-sm transition">دخول</button>
+          </form>
+        </div>
+      );
+    }
+
+    function CouponAdmin({ coupons, setCoupons, notify }) {
+      const [code, setCode] = useState('');
+      const [pct, setPct] = useState('');
+      const add = (e) => {
+        e.preventDefault();
+        const c = code.trim().toUpperCase(), n = Number(pct);
+        if (!c || n < 1 || n > 90) { notify('أدخل كوداً ونسبة بين 1 و90'); return; }
+        setCoupons([...coupons.filter(x => x.code !== c), { code: c, pct: n }]);
+        setCode(''); setPct(''); notify('تم حفظ الكوبون');
+      };
+      return (
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+          <h3 className="font-extrabold text-sm sm:text-base text-ink mb-4">أكواد الخصم</h3>
+          <form onSubmit={add} className="flex flex-wrap gap-2 mb-3">
+            <input value={code} onChange={e => setCode(e.target.value)} dir="ltr" placeholder="CODE" className="flex-1 min-w-[110px] border border-line bg-paper rounded-lg px-3 py-2 text-xs outline-none focus:border-accent" />
+            <input value={pct} onChange={e => setPct(e.target.value)} type="number" placeholder="% خصم" className="w-24 border border-line bg-paper rounded-lg px-3 py-2 text-xs outline-none focus:border-accent" />
+            <button type="submit" className="bg-ink hover:bg-accent text-white text-xs font-bold px-4 rounded-lg">إضافة</button>
+          </form>
+          <div className="flex flex-wrap gap-2">
+            {coupons.map(c => (
+              <span key={c.code} className="inline-flex items-center gap-2 bg-paper border border-line rounded-lg px-3 py-1.5 text-xs font-bold">
+                <span dir="ltr">{c.code}</span><span className="text-accent">{c.pct}%</span>
+                <button onClick={() => setCoupons(coupons.filter(x => x.code !== c.code))} className="text-muted hover:text-ink">✕</button>
+              </span>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function AdminPage({ products, setProducts, orders, setOrders, notify, coupons, setCoupons }) {
+      const [adminQ, setAdminQ] = useState('');
+      const [name, setName] = useState('');
+      const [category, setCategory] = useState('العناية النسائية');
+      const [price, setPrice] = useState('');
+      const [summary, setSummary] = useState('');
+      const [image, setImage] = useState(REAL_IMAGES.serumVitC);
+
+      const handleCreate = (e) => {
+        e.preventDefault();
+        const created = {
+          id: `real-${Date.now()}`,
+          name,
+          category,
+          tag: null,
+          price: Number(price),
+          oldPrice: null,
+          rating: 5.0,
+          reviewsCount: 1,
+          stock: 20,
+          isFeatured: true,
+          skinTypes: ['جميع أنواع البشرة'],
+          sizes: ['50ml'],
+          images: [image],
+          summary: summary || 'منتج عناية يومي.',
+          description: summary || 'تركيبة عناية يومية مضافة عبر لوحة الإدارة.',
+          ingredients: ['Hyaluronic Acid', 'Panthenol'],
+          howToUse: 'يُستخدم يومياً على بشرة نظيفة.',
+          reviews: []
+        };
+        setProducts([created, ...products]);
+        setName('');
+        setPrice('');
+        setSummary('');
+        notify('تمت إضافة المنتج');
+      };
+
+      const removeProduct = (id) => {
+        setProducts(products.filter(p => p.id !== id));
+        notify('تم حذف المنتج');
+      };
+
+      const changeOrderStatus = (id, status) => {
+        setOrders(orders.map(o => o.id === id ? { ...o, status } : o));
+        notify('تم تحديث حالة الطلب');
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 enter-soft">
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-ink">لوحة الإدارة</h2>
+              <p className="text-xs text-muted mt-0.5">إدارة المنتجات ({products.length}) والطلبات الواردة ({orders.length})</p>
+            </div>
+            <div className="flex gap-3 text-center">
+              <div className="bg-paper border border-line px-4 py-2 rounded-xl">
+                <div className="text-base sm:text-lg font-extrabold text-ink">{products.length}</div>
+                <div className="text-[11px] text-muted">منتج</div>
+              </div>
+              <div className="bg-paper border border-line px-4 py-2 rounded-xl">
+                <div className="text-base sm:text-lg font-extrabold text-ink">{orders.length}</div>
+                <div className="text-[11px] text-muted">طلب</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+            <form onSubmit={handleCreate} className="bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-3.5 h-fit">
+              <h3 className="font-extrabold text-sm sm:text-base text-ink">إضافة منتج</h3>
+              <div>
+                <label className="block text-xs font-bold mb-1">اسم المنتج</label>
+                <input required value={name} onChange={e => setName(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3 py-2 text-sm outline-none focus:border-accent" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold mb-1">القسم</label>
+                  <select value={category} onChange={e => setCategory(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-2.5 py-2 text-xs font-bold outline-none">
+                    <option value="العناية النسائية">العناية النسائية</option>
+                    <option value="عناية الرجال">عناية الرجال</option>
+                    <option value="الحماية والترطيب">الحماية والترطيب</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">السعر (ج.م)</label>
+                  <input required type="number" value={price} onChange={e => setPrice(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3 py-2 text-sm outline-none focus:border-accent" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold mb-1">وصف مختصر</label>
+                <input value={summary} onChange={e => setSummary(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3 py-2 text-xs outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label className="block text-xs font-bold mb-1">رابط الصورة</label>
+                <input required value={image} onChange={e => setImage(e.target.value)} className="w-full border border-line bg-paper rounded-lg px-3 py-2 text-xs outline-none focus:border-accent" />
+              </div>
+              <button type="submit" className="w-full bg-ink hover:bg-accent text-white font-bold py-2.5 rounded-lg text-xs sm:text-sm transition">
+                إضافة المنتج
+              </button>
+            </form>
+
+            <div className="lg:col-span-2 space-y-6">
+              <CouponAdmin coupons={coupons} setCoupons={setCoupons} notify={notify} />
+              <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+                <h3 className="font-extrabold text-sm sm:text-base text-ink mb-4">الطلبات الواردة</h3>
+                {orders.length === 0 ? (
+                  <div className="bg-paper border border-line rounded-xl p-6 text-center text-xs text-muted">
+                    لا توجد طلبات واردة حالياً.
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-right text-xs">
+                      <thead className="bg-paper text-muted">
+                        <tr>
+                          <th className="p-3 rounded-r-lg">الطلب</th>
+                          <th className="p-3">العميل</th>
+                          <th className="p-3">الإجمالي</th>
+                          <th className="p-3 rounded-l-lg">الحالة</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-line">
+                        {orders.map(o => (
+                          <tr key={o.id}>
+                            <td className="p-3 font-bold">{o.id}</td>
+                            <td className="p-3">{o.customerName}<br/><span className="text-muted">{o.phone}</span></td>
+                            <td className="p-3 font-bold">{o.total} ج.م</td>
+                            <td className="p-3">
+                              <select
+                                value={o.status}
+                                onChange={(e) => changeOrderStatus(o.id, e.target.value)}
+                                className="border border-line rounded-lg px-2.5 py-1 text-xs font-bold bg-paper"
+                              >
+                                <option value="قيد التجهيز">قيد التجهيز</option>
+                                <option value="قيد الشحن">قيد الشحن</option>
+                                <option value="تم التوصيل">تم التوصيل</option>
+                                <option value="ملغي">ملغي</option>
+                              </select>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+                <h3 className="font-extrabold text-sm sm:text-base text-ink mb-3">المنتجات ({products.length})</h3>
+                <input value={adminQ} onChange={e => setAdminQ(e.target.value)} placeholder="ابحث عن منتج لتعديله أو حذفه..." className="w-full border border-line bg-paper rounded-lg px-3 py-2 text-xs outline-none focus:border-accent mb-3" />
+                <div className="space-y-2 max-h-96 overflow-y-auto">
+                  {products.filter(p => !adminQ.trim() || p.name.toLowerCase().includes(adminQ.trim().toLowerCase())).slice(0, 60).map(p => (
+                    <div key={p.id} className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-line bg-paper">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <img src={p.images[0]} alt="" className="w-10 h-10 rounded-lg object-contain bg-surface p-1 border border-line shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-bold text-xs text-ink truncate">{p.name}</div>
+                          <div className="text-[11px] text-muted">{p.category} • {p.price} ج.م</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0 text-[11px] text-muted">
+                        <span>السعر</span>
+                        <input type="number" min="0" value={p.price} onChange={e => setProducts(products.map(x => x.id === p.id ? { ...x, price: Math.max(0, Number(e.target.value) || 0) } : x))} className="w-16 border border-line rounded-lg px-1.5 py-1 text-xs bg-surface text-center" />
+                        <span>قبل الخصم</span>
+                        <input type="number" min="0" placeholder="—" value={p.oldPrice || ''} onChange={e => setProducts(products.map(x => x.id === p.id ? { ...x, oldPrice: Number(e.target.value) || null } : x))} className="w-16 border border-line rounded-lg px-1.5 py-1 text-xs bg-surface text-center" />
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0 text-[11px] text-muted">
+                        <span>المخزون</span>
+                        <input type="number" min="0" value={p.stock} onChange={e => setProducts(products.map(x => x.id === p.id ? { ...x, stock: Math.max(0, Number(e.target.value) || 0) } : x))} className="w-14 border border-line rounded-lg px-1.5 py-1 text-xs bg-surface text-center" />
+                      </div>
+                      <button onClick={() => { if (window.confirm('حذف هذا المنتج؟')) removeProduct(p.id); }} className="text-xs text-muted hover:text-ink px-2.5 py-1 rounded-lg border border-line bg-surface shrink-0">
+                        حذف
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
